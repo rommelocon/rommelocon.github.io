@@ -52,6 +52,7 @@
         <li><a href="skills.html">Skills</a></li>
         <li><a href="patterns.html">Patterns</a></li>
         <li><a href="support.html">Support</a></li>
+        <li><a href="https://github.com/rommelocon/considered">GitHub<span class="ext" aria-hidden="true">↗</span></a></li>
       </ul>
     </nav>
     <a class="btn primary sm" href="install.html" aria-current="page">Install</a>
@@ -68,7 +69,7 @@
 
     <div class="ways">
       <div class="way">
-        <div><h3>From GitHub</h3><span class="rec">Private for now</span><p>The repository is private for now, so this works only with access to it. Adds the marketplace, then installs the plugin. Updates come through <code>/plugin</code>.</p></div>
+        <div><h3>From GitHub</h3><span class="rec">Recommended</span><p>Adds the marketplace, then installs the plugin. Updates come through <code>/plugin</code>.</p></div>
         <div class="term">
           <div class="term-h"><span>Inside Claude Code</span><button class="copy" type="button" data-copy="/plugin marketplace add rommelocon/considered&#10;/plugin install considered@considered">Copy</button></div>
           <pre><span class="p">› </span>/plugin marketplace add rommelocon/considered
@@ -137,7 +138,7 @@
     <section id="ci" aria-labelledby="h-ci">
       <div class="sec-head">
         <div><p class="margin">CI</p><h2 id="h-ci">Review every pull request.</h2></div>
-        <p>A ready workflow ships with the plugin at <code>docs/examples/ux-review.yml</code>. The repository is private for now, so you need access to get it. Copy it to <code>.github/workflows/</code> and add an <code>ANTHROPIC_API_KEY</code> secret.</p>
+        <p>A ready workflow ships in the repo: <code>docs/examples/ux-review.yml</code>. Copy it to <code>.github/workflows/</code> and add an <code>ANTHROPIC_API_KEY</code> secret.</p>
       </div>
       <ol class="steps">
         <li>Runs <code>/considered:ux-review origin/&lt;base&gt; --format json</code> on pull requests that touch UI files.</li>
@@ -145,6 +146,9 @@
         <li>Posts a review with inline comments for must fix and should fix, or a summary comment when a line is outside the diff.</li>
         <li>Fails the check when anything is must fix, using <code>review.block</code> from your config.</li>
       </ol>
+      <div class="cta">
+        <a class="btn" href="https://github.com/rommelocon/considered/blob/main/docs/examples/ux-review.yml">View the workflow on GitHub</a>
+      </div>
     </section>
   </main>
 
@@ -160,6 +164,8 @@
         <li><a href="patterns.html">Patterns</a></li>
         <li><a href="support.html">Support</a></li>
         <li><a href="install.html">Install</a></li>
+        <li><a href="https://github.com/rommelocon/considered/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/rommelocon/considered/blob/main/LICENSE">MIT license</a></li>
       </ul>
     </nav>
   </footer>
