@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Considered Patterns</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+/* Same sheet as the landing page: a design review printed out and marked up in red pen.
+   Each pattern is a pair of specimens. Left is the default, right is the decision. */
+:root{
+  --paper:#F3EEE4; --paper-2:#E9E2D5; --ink:#1B1814; --muted:#6B6358; --rule:#CFC6B6; --signal:#D2451E; --signal-ink:#FFF8F2;
+  --spec-bg:#FFFFFF; --spec-fg:#111827; --spec-muted:#6B7280; --spec-faint:#C4C8CF; --spec-a:#6366F1; --spec-b:#A855F7; --spec-line:#E5E7EB;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --text:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#15130F; --paper-2:#1F1C17; --ink:#EEE8DD; --muted:#A39A8C; --rule:#3A352D; --signal:#F0643A; --signal-ink:#1A0D07;
+  --spec-bg:#1F2937; --spec-fg:#F9FAFB; --spec-muted:#9CA3AF; --spec-faint:#4B5563; --spec-line:#374151; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#15130F; --paper-2:#1F1C17; --ink:#EEE8DD; --muted:#A39A8C; --rule:#3A352D; --signal:#F0643A; --signal-ink:#1A0D07;
+  --spec-bg:#1F2937; --spec-fg:#F9FAFB; --spec-muted:#9CA3AF; --spec-faint:#4B5563; --spec-line:#374151; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--text);letter-spacing:.003em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;font-optical-sizing:auto}
+p{margin:0}
+code,.mono{font-family:var(--mono);font-size:.88em}
+
+
+/* intro */
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:end;padding-block:64px 48px}
+.kicker{font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:20px}
+.kicker b{color:var(--signal);font-weight:500}
+.intro h1{font-size:clamp(38px,5.4vw,64px);line-height:1.04;letter-spacing:-.02em}
+.intro h1 em{font-style:italic;color:var(--signal)}
+.lede{font-size:18px;color:var(--muted);max-width:34em}
+.lede strong{color:var(--ink);font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px;font:500 12px var(--mono)}
+.legend span{display:inline-flex;gap:8px;align-items:center}
+
+.tag{flex:none;font:500 11px var(--mono);padding:1px 6px;border:1px solid currentColor;border-radius:2px;text-transform:uppercase;letter-spacing:.04em}
+.tag.def{color:var(--signal)}
+.tag.dec{color:var(--ink)}
+
+/* filter */
+.filter{position:sticky;top:0;z-index:5;background:var(--paper);border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding-block:12px}
+.filter-row{display:flex;gap:12px;align-items:center}
+.filter-label{flex:none;font:500 12px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+/* 6px inset keeps the 2px focus ring (offset 3px) inside the scroller instead of clipped */
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px;margin:-4px -6px}
+.chip{flex:none;min-height:36px;padding-inline:12px;border:1px solid var(--rule);background:transparent;color:var(--ink);font:500 13px var(--mono);border-radius:2px;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip .n{color:var(--muted);margin-left:6px}
+.chip[aria-pressed="true"] .n{color:var(--paper);opacity:.7}
+.count{font:400 13px var(--mono);color:var(--muted);margin-top:8px}
+
+/* pattern */
+.pats{padding-block:8px 40px}
+.pat{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:40px;padding-block:40px;border-bottom:1px solid var(--rule)}
+/* jumps land 16px below the sticky filter; --filter-h is measured by the script below */
+html{scroll-padding-top:calc(var(--filter-h,96px) + 16px)}
+.pat:target .nums{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.pat[hidden]{display:none}
+.nums{font:500 12px var(--mono);color:var(--signal);margin-bottom:10px}
+.pat h3{font-size:28px;line-height:1.12;letter-spacing:-.01em}
+.pat h3 a{text-decoration:none}
+.pat h3 a:hover{text-decoration:underline;text-decoration-color:var(--signal);text-underline-offset:5px}
+.rule{margin-top:12px;font-size:15px;color:var(--muted)}
+.meta{margin-top:18px;display:grid;gap:6px;font-size:13px}
+.meta div{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.meta dt{font:500 11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;min-width:64px}
+.meta dd{margin:0;display:flex;gap:6px;flex-wrap:wrap}
+.meta code{font-size:12px;padding:1px 6px;background:var(--paper-2);border:1px solid var(--rule);border-radius:2px}
+.meta code.skill{border-color:var(--ink)}
+
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.pane{background:var(--paper-2);border:1px solid var(--rule);padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.pane-h{display:flex;align-items:center;gap:8px;font:400 12px var(--mono);color:var(--muted)}
+.pane-note{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:auto}
+.pane.b .pane-note b{color:var(--signal);font-weight:500}
+.pane.a .pane-note b{color:var(--ink);font-weight:500}
+.mock{min-height:150px;padding:16px;font-size:13.5px;line-height:1.45;overflow:hidden}
+
+/* the default look */
+.b .mock{background:var(--spec-bg);color:var(--spec-fg);border-radius:16px;box-shadow:0 8px 24px rgba(17,24,39,.10);font-family:ui-sans-serif,system-ui,sans-serif}
+.b .t{font-weight:700;font-size:15px}
+.b .s{color:var(--spec-muted);font-size:12.5px}
+.b .gb{display:inline-block;border-radius:10px;padding:7px 12px;font-weight:600;font-size:12.5px;background:linear-gradient(90deg,var(--spec-a),var(--spec-b));color:#fff}
+.b .ob{display:inline-block;border-radius:10px;padding:6px 12px;font-weight:600;font-size:12.5px;border:1px solid var(--spec-faint)}
+.b .in{border:1px solid var(--spec-line);border-radius:10px;padding:7px 10px;color:var(--spec-faint);font-size:12.5px;margin-top:6px}
+.b .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+
+/* the decided look */
+.a .mock{background:var(--paper);color:var(--ink);border:1px solid var(--ink);font-family:var(--text)}
+.a .t{font-family:var(--display);font-size:18px;line-height:1.15}
+.a .s{color:var(--muted);font-size:12.5px}
+.a .pb{display:inline-flex;align-items:center;min-height:32px;padding-inline:12px;background:var(--signal);color:var(--signal-ink);font-weight:500;font-size:12.5px;border-radius:2px}
+.a .sb{display:inline-flex;align-items:center;min-height:32px;padding-inline:12px;border:1px solid var(--ink);font-weight:500;font-size:12.5px;border-radius:2px}
+.a .tl{display:inline-flex;align-items:center;min-height:32px;padding-inline:4px;text-decoration:underline;text-underline-offset:3px;font-weight:500;font-size:12.5px}
+.a .lb{display:block;font-weight:500;font-size:12px;margin-top:10px}
+.a .in{border:1px solid var(--rule);border-radius:2px;padding:6px 8px;font-size:12.5px;margin-top:4px;background:var(--paper)}
+.a .in.err{border-color:var(--signal)}
+.a .hint{font-size:11.5px;color:var(--muted);margin-top:3px}
+.a .er{font-size:11.5px;color:var(--signal);margin-top:3px}
+.a .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.a .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.sp{display:inline-block;width:10px;height:10px;border:1.5px solid currentColor;border-right-color:transparent;border-radius:50%;margin-right:6px;animation:spin .8s linear infinite;vertical-align:-1px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* small parts used by individual specimens */
+.lines{display:grid;gap:6px;margin-top:10px}
+.lines i{display:block;height:9px;background:var(--rule);opacity:.55}
+.lines i:nth-child(2){width:84%}.lines i:nth-child(3){width:62%}
+.list{list-style:none;margin:8px 0 0;padding:0}
+.list li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--rule)}
+.b .list li{border-color:var(--spec-line)}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:rgba(99,102,241,.12);font-size:12px}
+.steps{display:flex;gap:4px;margin:4px 0 10px}
+.steps i{flex:1;height:3px;background:var(--rule)}
+.steps i.on{background:var(--signal)}
+.nav{display:flex;gap:12px;font-size:12.5px;padding-bottom:8px;border-bottom:1px solid var(--rule);margin-bottom:10px}
+.b .nav{border-color:var(--spec-line);color:var(--spec-muted)}
+.a .nav .cur{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--signal)}
+.a .nav span{color:var(--muted);padding-bottom:6px}
+.crumb{font:400 11.5px var(--mono);color:var(--muted)}
+.toast{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--ink);color:var(--paper);padding:6px 6px 6px 10px;margin-top:12px;font-size:12.5px}
+.toast .tl{color:var(--paper)}
+.chipset{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.chipset span{border-radius:999px;padding:3px 9px;font-size:11.5px;border:1px solid var(--spec-line)}
+.a .chipset span{border-radius:2px;border-color:var(--rule)}
+.a .chipset span.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.phone{width:min(100%,190px);margin-inline:auto;border:1px solid var(--rule);padding:10px;min-height:170px;display:flex;flex-direction:column}
+.b .phone{border-color:var(--spec-line);border-radius:14px}
+.hscroll{display:flex;gap:14px;white-space:nowrap;font-size:11px;color:var(--spec-muted);overflow:hidden;border-bottom:1px solid var(--spec-line);padding-bottom:6px}
+.stack{border-bottom:1px solid var(--rule);padding:6px 0;font-size:12px}
+.stack b{font-weight:500}
+.bar{margin-top:auto;padding-top:8px;border-top:1px solid var(--rule)}
+.bar .pb{width:100%;justify-content:center;min-height:40px}
+.sw{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:4px;border-radius:3px}
+.qa{display:grid;gap:8px;font-size:12.5px}
+.qa div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px}
+.qa dt{font:500 11px var(--mono);color:var(--signal);text-transform:uppercase;padding-top:2px}
+.qa dd{margin:0}
+
+/* index of all 50 */
+section{padding-block:64px;border-top:1px solid var(--rule)}
+.sec-head{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:40px;margin-bottom:32px}
+.sec-head h2{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.01em}
+.sec-head p{color:var(--muted);max-width:36em;align-self:end}
+.margin{font-family:var(--mono);font-size:12px;color:var(--signal);margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
+th,td{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:500 12px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+td.n{font:500 13px var(--mono);color:var(--muted);width:48px;font-variant-numeric:tabular-nums}
+td.k code,td.c code{font-size:12px;white-space:nowrap}
+td.c{color:var(--muted)}
+td a{text-decoration-color:var(--signal);text-underline-offset:3px}
+tr.out td.k{color:var(--muted);font-style:italic}
+tr[hidden]{display:none}
+
+
+@media (max-width:900px){
+  .intro{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:44px 36px}
+  .pat,.sec-head{grid-template-columns:minmax(0,1fr);gap:20px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .pair{grid-template-columns:minmax(0,1fr)}
+  .pat{padding-block:32px}
+  .filter-label{display:none}
+  section{padding-block:48px}
+  /* index: stacked rows under 640, so nothing scrolls sideways */
+  #index table{min-width:0}
+  #index thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  #index tr{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:8px;padding-block:12px;border-bottom:1px solid var(--rule)}
+  #index tr[hidden]{display:none}
+  #index td{display:block;border:0;padding:0}
+  #index td.n{grid-row:1 / span 3}
+  #index td.k,#index td.c{grid-column:2;margin-top:4px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="40" cy="24" r="8" fill="var(--signal)"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Considered</a>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="commands.html">Commands</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="patterns.html" aria-current="page">Patterns</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="https://github.com/rommelocon/considered">GitHub<span class="ext" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </nav>
+    <a class="btn primary sm" href="install.html">Install</a>
+  </header>
+
+  <main id="main">
+    <div class="intro">
+      <div>
+        <p class="kicker">Patterns · <b>50 principles, 13 skills</b></p>
+        <h1>The rule, the default, <em>the decision.</em></h1>
+      </div>
+      <div>
+        <p class="lede">Every UX principle worth remembering, shown as the screen an AI writes by default and the screen Considered decides on. <strong>Each pattern names the skill that enforces it and the commands that catch it</strong>, so you know where it lives.</p>
+        <div class="legend"><span><span class="tag def">default</span> what you get untouched</span><span><span class="tag dec">decision</span> what the skill asks for</span></div>
+      </div>
+    </div>
+
+    <div class="filter" role="region" aria-label="Filter patterns by skill">
+      <div class="filter-row">
+        <span class="filter-label" id="filter-label">Skill</span>
+        <div class="chips" id="chips" role="group" aria-labelledby="filter-label"></div>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+    </div>
+
+    <div class="pats" id="pats">
+
+      <!-- 1 -->
+      <article class="pat" id="one-primary" data-skill="information-hierarchy">
+        <div>
+          <p class="nums">#3 · #14 · #26</p>
+          <h3><a href="#one-primary">One primary action per view</a></h3>
+          <p class="rule">Rank every action primary, secondary or tertiary. One primary per view, the biggest and easiest to hit, so nobody has to choose which button matters.</p>
+          <dl class="meta"><div><dt>Skill</dt><dd><code class="skill">information-hierarchy</code></dd></div><div><dt>Caught by</dt><dd><code>/ux-review</code><code>/ux-audit</code></dd></div></dl>
+        </div>
+        <div class="pair">
+          <div class="pane b"><div class="pane-h"><span class="tag def">default</span>three of a kind</div>
+            <div class="mock"><p class="t">Ready to publish?</p><p class="s">Your post has 1,240 words.</p>
+              <div class="row"><span class="gb">Save</span><span class="gb">Preview</span><span class="gb">Publish</span></div></div>
+            <p class="pane-note"><b>Three equal gradients.</b> Nothing wins, so the eye wanders.</p></div>
+          <div class="pane a"><div class="pane-h"><span class="tag dec">decision</span>ranked</div>
+            <div class="mock"><p class="t">Ready to publish?</p><p class="s">Your post has 1,240 words.</p>
+              <div class="row"><span class="pb">Publish post</span><span class="sb">Save draft</span><span class="tl">Preview</span></div></div>
+            <p class="pane-note"><b>Signal, outline, link.</b> The decision is obvious at a glance.</p></div>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="pat" id="hierarchy" data-skill="information-hierarchy">
+        <div>
+          <p class="nums">#4 · #13 · #46</p>
+          <h3><a href="#hierarchy">Hierarchy you can scan</a></h3>
+          <p class="rule">Put the one thing people came for first and biggest. Headings, short lines and lists over paragraphs, so the screen reads in a glance.</p>
+          <dl class="meta"><div><dt>Skill</dt><dd><code class="skill">information-hierarchy</code></dd></div><div><dt>Caught by</dt><dd><code>/ux-audit</code><code>/restyle</code></dd></div></dl>
+        </div>
+        <div class="pair">
+          <div class="pane b"><div class="pane-h"><span class="tag def">default</span>wall of text</div>
+            <div class="mock"><p class="t">Account overview</p><p class="s" style="margin-top:6px">Your current plan is Team, which renews on 1 Dec. You have used 8.2 GB of your 10 GB storage and there are 3 seats remaining. Your last invoice of $240 was paid on 1 Nov.</p></div>
+            <p class="pane-note"><b>Same size, same weight.</b> The 82% storage warning is buried mid-sentence.</p></div>
+          <div class="pane a"><div class="pane-h"><span class="tag dec">decision</span>scan first</div>
+            <div class="mock"><p class="s">Storage</p><p class="t"><span class="num">8.2</span> of 10 GB used</p><p class="er">82% · you'll run out in about 3 weeks</p>
+              <ul class="list"><li><span class="s">Plan</span><span>Team · renews 1 Dec</span></li><li><span class="s">Seats</span><span class="num">3 left</span></li></ul></div>
+            <p class="pane-note"><b>Lead with the risk.</b> The rest is a list you can skim.</p></div>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="pat" id="fewer-choices" data-skill="form-ux">
+        <div>
+          <p class="nums">#2 · #11 · #15</p>
+          <h3><a href="#fewer-choices">Fewer choices, the rest on request</a></h3>
+          <p class="rule">Show the few options most people need. Tuck the advanced ones behind one clearly labelled control. Every extra choice adds decision time.</p>
+          <dl class="meta"><div><dt>Skill</dt><dd><code class="skill">form-ux</code><code class="skill">information-hierarchy</code></dd></div><div><dt>Caught by</dt><dd><code>/ux-audit</code><code>/ux-design</code></dd></div></dl>
+        </div>
+        <div class="pair">
+          <div class="pane b"><div class="pane-h"><span class="tag def">default</span>everything at once</div>
+            <div class="mock"><p class="t">Export report</p>
+              <div class="chipset"><span>CSV</span><span>XLSX</span><span>PDF</span><span>JSON</span><span>XML</span><span>TSV</span><span>Parquet</span><span>ODS</span><span>UTF-16</span><span>Gzip</span><span>Zip</span></div>
+              <div class="row"><span class="gb">Export</span></div></div>
+            <p class="pane-note"><b>Eleven peers.</b> The 90% case looks like an edge case.</p></div>
+          <div class="pane a"><div class="pane-h"><span class="tag dec">decision</span>progressive</div>
+            <div class="mock"><p class="t">Export report</p>
+              <div class="chipset"><span class="on">CSV</span><span>Excel</span><span>PDF</span></div>
+              <p class="s" style="margin-top:8px"><span class="tl" style="padding:0;min-height:0">More formats and encoding</span></p>
+              <div class="row"><span class="pb">Export CSV</span></div></div>
+            <p class="pane-note"><b>Three, one preselected.</b> Advanced is one click away, not in your face.</p></div>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="pat" id="empty-state" data-skill="state-completeness">
+        <div>
+          <p class="nums">#20 · #30</p>
+          <h3><a href="#empty-state">An empty state that starts something</a></h3>
+          <p class="rule">Empty is the first screen a new user sees. Say what will be here and give the one action that fills it.</p>
+          <dl class="meta"><div><dt>Skill</dt><dd><code class="skill">state-completeness</code><code class="skill">ux-copy</code></dd></div><div><dt>Caught by</dt><dd><code>/ux-review</code><code>/ux-design</code></dd></div></dl>
+        </div>
+        <div class="pair">
+          <div class="pane b"><div class="pane-h"><span class="tag def">default</span>dead end</div>
+            <div class="mock" style="display:grid;place-items:center;text-align:center"><div><div style="font-size:22px">📭</div><p class="s">No data</p></div></div>
+            <p class="pane-note"><b>No data.</b> What data? What now?</p></div>
+          <div class="pane a"><div class="pane-h"><span class="tag dec">decision</span>next step</div>
+            <div class="mock"><p class="t">No invoices yet</p><p class="s" style="margin-top:4px">Invoices you send show up here with their status, so you can see who's paid.</p>
+              <div class="row"><span class="pb">Create an invoice</span><span class="tl">Import from CSV</span></div></div>
+            <p class="pane-note"><b>Name it, explain it, act.</b> A first-timer knows exactly what to do.</p></div>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="pat" id="loading-state" data-skill="state-completeness">
+        <div>
+          <p class="nums">#21 · #49</p>
+          <h3><a href="#loading-state">Loading looks like what's coming</a></h3>
+          <p class="rule">Never a blank screen. A skeleton the shape of the content, so the layout doesn't jump when it arrives.</p>
+          <dl class="meta"><div><dt>Skill</dt><dd><code class="skill">state-completeness</code></dd></div><div><dt>Caught by</dt><dd><code>/ux-review</code><code>/ux-audit</code></dd></div></dl>
+        </div>
+        <div class="pair">
+          <div class="pane b"><div class="pane-h"><span class="tag def">default</span>blank, then a jump</div>
+            <div class="mock" style="display:grid;place-items:center"><span class="s"><span class="sp" aria-hidden="true"></span></span></div>
+            <p class="pane-note"><b>A centred spinner.</b> No sense of what or how long. The page reflows on arrival.</p></div>
+          <div class="pane a"><div class="pane-h"><span class="tag dec">decision</span>skeleton</div>
+            <div class="mock"><p class="t">Invoices</p><p class="s">Loading invoices…</p><div class="lines" aria-hidden="true"><i></i><i></i><i></i></div><div class="lines" aria-hidden="true"><i></i><i></i></div></div>
+            <p class="pane-note"><b>Rows the shape of rows.</b> Heading stays put, text says what's loading.</p></div>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="pat" id="error-offline" data-skill="state-completeness">
+        <div>
+          <p class="nums">#22</p>
+          <h3><a href="#error-offline">Failure with a way back</a></h3>
+          <p class="rule">Errors and offline are states, not exceptions. Keep what you can show, say what happened, and give one way to recover.</p>
+          <dl class="meta"><div><dt>Skill</dt><dd><code class="skill">state-completeness</code><code class="skill">ux-copy</code></dd></div><div><dt>Caught by</dt><dd><code>/ux-review</code><code>/ux-flow</code></dd></div></dl>
+        </div>
+        <div class="pair">
+          <div class="pane b"><div class="pane-h"><span class="tag def">default</span>the stack trace</div>
+            <div class="mock" style="display:grid;place-items:center;text-align:center"><div><p class="t" style="color:#DC2626">Error</p><p class="s">Request failed with status code 500</p></div></div>
+            <p class="pane-note"><b>Raw and final.</b> The data you had is gone, and there's no retry.</p></div>
+          <div class="pane a"><div class="pane-h"><span class="tag dec">decision</span>stale but useful</div>
+            <div class="mock"><p class="er" style="margin:0">You're offline. Showing invoices from 10:42.</p>
+              <ul class="list"><li><span>INV-1042</span><span class="num">$1,200.00</span></li><li><span>INV-1041</span><span class="num">$86.50</span></li></ul>
+              <div class="row"><span class="sb">Try again</span></div></div>
+            <p class="pane-note"><b>Keep, explain, retry.</b> Nobody loses the screen they were on.</p></div>
+        </div>
+      </article>
+
+      <!-- 7 -->
+      <article class="pat" id="feedback" data-skill="feedback-affordance">
+        <div>
+          <p class="nums">#8 · #43</p>
+          <h3><a href="#feedback">Every action answers within 100 ms</a></h3>
+          <p class="rule">Acknowledge the click immediately, show work in progress, then confirm the outcome. Disable while sending so it can't fire twice.</p>
+          <dl class="meta"><div><dt>Skill</dt><dd><code class="skill">feedback-affordance</code></dd></div><div><dt>Caught by</dt><dd><code>/ux-fix</code><code>/ux-review</code></dd></div></dl>
+        </div>
+        <div class="pair">
+          <div class="pane b"><div class="pane-h"><span class="tag def">default</span>silent</div>
+            <div class="mock"><p class="t">Billing details</p><div class="in">Acme Ltd</div><div class="row"><span class="gb">Save</span></div><p class="s" style="margin-top:8px">(nothing happens for 2 s)</p></div>
+            <p class="pane-note"><b>No response.</b> People click again and save twice.</p></div>
+          <div class="pane a"><div class="pane-h"><span class="tag dec">decision</span>pending → done</div>
+            <div class="mock"><p class="t">Billing details</p><div class="in">Acme Ltd</div>
+              <div class="row"><span class="pb" style="opacity:.75"><span class="sp" aria-hidden="true"></span>Saving…</span></div>
+              <p class="s" style="margin-top:6px">✓ Saved · just now</p></div>
+            <p class="pane-note"><b>Pressed, pending, saved.</b> One click, one save, no doubt.</p></div>
+        </div>
+      </article>
+
+      <!-- 8 -->
+      <article class="pat" id="undo" data-skill="feedback-affordance">
+        <div>
+          <p class="nums">#37</p>
+          <h3><a href="#undo">Destructive actions you can take back</a></h3>
+          <p class="rule">Prefer undo to "are you sure". When an action can't be undone, confirm it with the consequence spelled out.</p>
+          <dl class="meta"><div><dt>Skill</dt><dd><code class="skill">feedback-affordance</code></dd></div><div><dt>Caught by</dt><dd><code>/ux-audit</code><code>/ux-fix</code></dd></div></dl>
+        </div>
+        <div class="pair">
+          <div class="pane b"><div class="pane-h"><span class="tag def">default</span>one click, gone</div>
+            <div class="mock"><ul class="list"><li><span>Q3 forecast.xlsx</span><span class="ico" aria-hidden="true">🗑</span></li><li><span>Board deck.pdf</span><span class="ico" aria-hidden="true">🗑</span></li></ul><p class="s" style="margin-top:8px">Click the bin and the file is deleted.</p></div>
+            <p class="pane-note"><b>No undo, no warning.</b> A misclick is permanent.</p></div>
+          <div class="pane a"><div class="pane-h"><span class="tag dec">decision</span>undo window</div>
+            <div class="mock"><ul class="list"><li><span>Board deck.pdf</span><span class="tl">Delete</span></li></ul>
+              <div class="toast"><span>Q3 forecast.xlsx deleted</span><span class="tl">Undo</span></div></div>
+            <p class="pane-note"><b>Act now, reverse for 10 s.</b> Fast for the sure, safe for the slip.</p></div>
+        </div>
+      </article>
+
+      <!-- 9 -->
+      <article class="pat" id="labelled-icons" data-skill="feedback-affordance">
+        <div>
+          <p class="nums">#35 · #10</p>
+          <h3><a href="#labelled-icons">Icons with words</a></h3>
+          <p class="rule">Recognition beats recall. An icon on its own is a guess. Give it a visible label, or at least an accessible name.</p>
+          <dl class="meta"><div><dt>Skill</dt><dd><code class="skill">feedback-affordance</code><code class="skill">accessibility</code></dd></div><div><dt>Caught by</dt><dd><code>/ux-audit</code><code>/ux-fix</code></dd></div></dl>
+        </div>
+        <div class="pair">
+          <div class="pane b"><div class="pane-h"><span class="tag def">default</span>guess the glyph</div>
+            <div class="mock"><p class="t">Project Atlas</p><div class="row"><span class="ico" aria-hidden="true">⇪</span><span class="ico" aria-hidden="true">⎘</span><span class="ico" aria-hidden="true">⚑</span><span class="ico" aria-hidden="true">⋯</span></div></div>
+            <p class="pane-note"><b>Share? Export? Upload?</b> Each icon is a hover-to-find-out.</p></div>
+          <div class="pane a"><div class="pane-h"><span class="tag dec">decision</span>labelled</div>
+            <div class="mock"><p class="t">Project Atlas</p><div class="row"><span class="sb">⇪&nbsp; Share</span><span class="sb">⎘&nbsp; Duplicate</span><span class="tl">More</span></div></div>
+            <p class="pane-note"><b>Icon plus word.</b> Read once, never guessed again.</p></div>
+        </div>
+      </article>
+
+      <!-- 10 -->
+      <article class="pat" id="prevent-errors" data-skill="form-ux">
+        <div>
+          <p class="nums">#9 · #27</p>
+          <h3><a href="#prevent-errors">Prevent the error, then explain it</a></h3>
+          <p class="rule">Show the format before people type. Validate a field when they leave it, next to that field, in words that say how to fix it.</p>
+          <dl class="meta"><div><dt>Skill</dt><dd><code class="skill">form-ux</code><code class="skill">ux-copy</code></dd></div><div><dt>Caught by</dt><dd><code>/ux-review</code><code>/ux-fix</code></dd></div></dl>
+        </div>
+        <div class="pair">
+          <div class="pane b"><div class="pane-h"><span class="tag def">default</span>blame at the top</div>
+            <div class="mock"><p class="s" style="color:#DC2626;font-weight:600">Invalid input. Please try again.</p><div class="in">Due date</div><div class="in">Amount</div><div class="row"><span class="gb">Submit</span></div></div>
+            <p class="pane-note"><b>Which field? What's wrong?</b> And the form was already cleared.</p></div>
+          <div class="pane a"><div class="pane-h"><span class="tag dec">decision</span>inline, actionable</div>
+            <div class="mock"><span class="lb" style="margin-top:0">Due date</span><div class="in err">28/11/2026</div><p class="er">Pick a date after today, 29 Nov.</p>
+              <span class="lb">Amount</span><div class="in num">1,200.00</div><p class="hint">In USD, without the $ sign</p></div>
+            <p class="pane-note"><b>At the field, with the fix.</b> Values stay where they were typed.</p></div>
+        </div>
+      </article>
+
+      <!-- 11 -->
+      <article class="pat" id="short-forms" data-skill="form-ux">
+        <div>
+          <p class="nums">#34 · #36 · #48</p>
+          <h3><a href="#short-forms">Ask less, default more</a></h3>
+          <p class="rule">Every field costs someone time. Cut what you don't need, infer what you can, and preselect the answer most people give.</p>
+          <dl class="meta"><div><dt>Skill</dt><dd><code class="skill">form-ux</code></dd></div><div><dt>Caught by</dt><dd><code>/ux-audit</code><code>/ux-flow</code></dd></div></dl>
+        </div>
+        <div class="pair">
+          <div class="pane b"><div class="pane-h"><span class="tag def">default</span>every column in the table</div>
+            <div class="mock"><p class="t">Create account</p><div class="in">First name</div><div class="in">Last name</div><div class="in">Email</div><div class="in">Confirm email</div><div class="in">Phone</div><div class="in">Fax</div><div class="in">Country (select)</div></div>
+            <p class="pane-note"><b>Seven fields.</b> Fax. Confirm email. Country from a 240-row list.</p></div>
+          <div class="pane a"><div class="pane-h"><span class="tag dec">decision</span>only what's needed</div>
+            <div class="mock"><p class="t">Create account</p><span class="lb">Work email</span><div class="in">ana@acme.co</div><span class="lb">Country</span><div class="in">Philippines</div><p class="hint">Detected from your location</p><div class="row"><span class="pb">Create account</span></div></div>
+            <p class="pane-note"><b>Two fields, one guessed.</b> Name comes later, if ever.</p></div>
+        </div>
+      </article>
+
+      <!-- 12 -->
+      <article class="pat" id="microcopy" data-skill="ux-copy">
+        <div>
+          <p class="nums">#27 · #1</p>
+          <h3><a href="#microcopy">Buttons named for what they do</a></h3>
+          <p class="rule">Name the action by its outcome. Say what will happen and to what. "OK" and "Cancel" make people read the question twice.</p>
+          <dl class="meta"><div><dt>Skill</dt><dd><code class="skill">ux-copy</code></dd></div><div><dt>Caught by</dt><dd><code>/ux-review</code><code>/ux-fix</code></dd></div></dl>
+        </div>
+        <div class="pair">
+          <div class="pane b"><div class="pane-h"><span class="tag def">default</span>generic</div>
+            <div class="mock"><p class="t">Are you sure?</p><p class="s">This action cannot be undone.</p><div class="row"><span class="ob">Cancel</span><span class="gb">OK</span></div></div>
+            <p class="pane-note"><b>Sure about what?</b> OK to delete or OK to keep?</p></div>
+          <div class="pane a"><div class="pane-h"><span class="tag dec">decision</span>specific</div>
+            <div class="mock"><p class="t">Delete 3 invoices?</p><p class="s">INV-1040 to INV-1042 will be removed for everyone on the team.</p><div class="row"><span class="pb">Delete invoices</span><span class="tl">Keep them</span></div></div>
+            <p class="pane-note"><b>Count, scope, verb.</b> The button reads as the answer.</p></div>
+        </div>
+      </article>
+
+      <!-- 13 -->
+      <article class="pat" id="contrast-targets" data-skill="accessibility">
+        <div>
+          <p class="nums">#7 · #39</p>
+          <h3><a href="#contrast-targets">Readable, reachable, keyboard-first</a></h3>
+          <p class="rule">Text at 4.5:1 or better, computed not eyeballed. Targets 24 px minimum, 44 px on touch. Native elements, visible focus.</p>
+          <dl class="meta"><div><dt>Skill</dt><dd><code class="skill">accessibility</code></dd></div><div><dt>Caught by</dt><dd><code>/ux-fix</code><code>/ux-audit</code></dd></div></dl>
+        </div>
+        <div class="pair">
+          <div class="pane b"><div class="pane-h"><span class="tag def">default</span>faint and fiddly</div>
+            <div class="mock"><p class="t">Notifications</p><p style="color:var(--spec-faint);font-size:12px">Email me when someone comments · 1.67:1</p>
+              <div class="row" style="gap:2px"><span style="font-size:10px;color:var(--spec-faint)">✕</span><span style="font-size:10px;color:var(--spec-faint)">✎</span></div></div>
+            <p class="pane-note"><b>1.67:1 and 12 px icons.</b> A div with onclick, unreachable by Tab.</p></div>
+          <div class="pane a"><div class="pane-h"><span class="tag dec">decision</span>passes WCAG 2.2</div>
+            <div class="mock"><p class="t">Notifications</p><p class="s" style="color:var(--muted)">Email me when someone comments · 5.11:1</p>
+              <div class="row"><span class="sb" style="min-height:44px;outline:2px solid var(--signal);outline-offset:2px">Edit</span><span class="sb" style="min-height:44px">Remove</span></div></div>
+            <p class="pane-note"><b>5.11:1 (6.67:1 dark), 44 px, real buttons.</b> Focus ring on Edit.</p></div>
+        </div>
+      </article>
+
+      <!-- 14 -->
+      <article class="pat" id="where-am-i" data-skill="navigation">
+        <div>
+          <p class="nums">#31 · #32</p>
+          <h3><a href="#where-am-i">You always know where you are</a></h3>
+          <p class="rule">The current section is marked, the page title matches the nav item, and depth shows as a breadcrumb. Filters and tabs live in the URL.</p>
+          <dl class="meta"><div><dt>Skill</dt><dd><code class="skill">navigation</code></dd></div><div><dt>Caught by</dt><dd><code>/ux-flow</code><code>/ux-audit</code></dd></div></dl>
+        </div>
+        <div class="pair">
+          <div class="pane b"><div class="pane-h"><span class="tag def">default</span>lost</div>
+            <div class="mock"><div class="nav"><span>Home</span><span>Sales</span><span>Team</span><span>Settings</span></div><p class="t">Details</p><p class="s">Refresh and the open tab resets.</p></div>
+            <p class="pane-note"><b>No current item, vague title.</b> Details of what, under which section?</p></div>
+          <div class="pane a"><div class="pane-h"><span class="tag dec">decision</span>located</div>
+            <div class="mock"><div class="nav"><span>Home</span><span class="cur">Sales</span><span>Team</span><span>Settings</span></div><p class="crumb">Sales / Invoices / INV-1042</p><p class="t">INV-1042 · Acme Ltd</p><p class="crumb">/sales/invoices/1042?tab=payments</p></div>
+            <p class="pane-note"><b>Marked, titled, addressable.</b> Share the link and it opens right here.</p></div>
+        </div>
+      </article>
+
+      <!-- 15 -->
+      <article class="pat" id="progress" data-skill="navigation">
+        <div>
+          <p class="nums">#42</p>
+          <h3><a href="#progress">Multi-step tasks show the way</a></h3>
+          <p class="rule">Say which step, how many are left, and keep what was entered when someone goes back.</p>
+          <dl class="meta"><div><dt>Skill</dt><dd><code class="skill">navigation</code><code class="skill">state-completeness</code></dd></div><div><dt>Caught by</dt><dd><code>/ux-flow</code></dd></div></dl>
+        </div>
+        <div class="pair">
+          <div class="pane b"><div class="pane-h"><span class="tag def">default</span>endless next</div>
+            <div class="mock"><p class="t">Shipping</p><div class="in">Address line 1</div><div class="in">City</div><div class="row"><span class="gb">Next</span></div></div>
+            <p class="pane-note"><b>Next to where?</b> Back clears the address.</p></div>
+          <div class="pane a"><div class="pane-h"><span class="tag dec">decision</span>step 2 of 3</div>
+            <div class="mock"><p class="crumb">Step 2 of 3 · Shipping</p><div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></div><span class="lb" style="margin-top:0">Address</span><div class="in">14 Jupiter St, Makati</div>
+              <div class="row"><span class="pb">Continue to payment</span><span class="tl">Back to cart</span></div></div>
+            <p class="pane-note"><b>Position, next step named.</b> Back returns with fields intact.</p></div>
+        </div>
+      </article>
+
+      <!-- 16 -->
+      <article class="pat" id="data-display" data-skill="data-display">
+        <div>
+          <p class="nums">#16 · #46</p>
+          <h3><a href="#data-display">Numbers that line up and mean something</a></h3>
+          <p class="rule">Amounts right-aligned in tabular figures. A KPI is compared to something, or it's just a number.</p>
+          <dl class="meta"><div><dt>Skill</dt><dd><code class="skill">data-display</code></dd></div><div><dt>Caught by</dt><dd><code>/ux-audit</code><code>/ux-review</code></dd></div></dl>
+        </div>
+        <div class="pair">
+          <div class="pane b"><div class="pane-h"><span class="tag def">default</span>a number alone</div>
+            <div class="mock"><p class="s">Revenue</p><p class="t" style="font-size:20px">$12400</p>
+              <ul class="list"><li><span>$1200.5</span><span>Acme</span></li><li><span>$86</span><span>Globex</span></li><li><span>$11,113.5</span><span>Initech</span></li></ul></div>
+            <p class="pane-note"><b>Good or bad?</b> Ragged decimals you can't compare.</p></div>
+          <div class="pane a"><div class="pane-h"><span class="tag dec">decision</span>compared, aligned</div>
+            <div class="mock"><p class="s">Revenue · November</p><p class="t num" style="font-size:20px">$12,400.00</p><p class="s">↑ 8% vs October</p>
+              <ul class="list"><li><span>Initech</span><span class="num">11,113.50</span></li><li><span>Acme</span><span class="num">1,200.50</span></li><li><span>Globex</span><span class="num">86.00</span></li></ul></div>
+            <p class="pane-note"><b>Context and a decimal column.</b> Sorted by what matters.</p></div>
+        </div>
+      </article>
+
+      <!-- 17 -->
+      <article class="pat" id="mobile" data-skill="responsive">
+        <div>
+          <p class="nums">#23 · #38</p>
+          <h3><a href="#mobile">Phone screens are their own layout</a></h3>
+          <p class="rule">Under 640 px a table becomes stacked rows, the primary action sits in thumb reach, and nothing scrolls sideways.</p>
+          <dl class="meta"><div><dt>Skill</dt><dd><code class="skill">responsive</code></dd></div><div><dt>Caught by</dt><dd><code>/ux-audit</code><code>/ux-fix</code></dd></div></dl>
+        </div>
+        <div class="pair">
+          <div class="pane b"><div class="pane-h"><span class="tag def">default</span>desktop, squeezed</div>
+            <div class="mock"><div class="phone"><p class="t" style="font-size:13px">Orders</p><div class="hscroll"><span>#</span><span>Customer</span><span>Date</span><span>Status</span><span>Total</span><span>Ship…</span></div><div class="hscroll"><span>1042</span><span>Acme Ltd</span><span>28 Nov</span><span>Paid</span><span>$1,2…</span></div><p class="s" style="margin-top:6px;font-size:11px">Add order ↗ (top right)</p></div></div>
+            <p class="pane-note"><b>Columns cut off.</b> The action sits out of thumb reach.</p></div>
+          <div class="pane a"><div class="pane-h"><span class="tag dec">decision</span>stacked, thumb bar</div>
+            <div class="mock"><div class="phone"><p class="t" style="font-size:15px">Orders</p><div class="stack"><b>Acme Ltd</b> <span class="num" style="float:right">$1,200</span><br><span class="s">#1042 · Paid · 28 Nov</span></div><div class="stack"><b>Globex</b> <span class="num" style="float:right">$86</span><br><span class="s">#1041 · Due 2 Dec</span></div><div class="bar"><span class="pb">Add order</span></div></div></div>
+            <p class="pane-note"><b>Rows as cards, 44 px bar.</b> The important amount is always visible.</p></div>
+        </div>
+      </article>
+
+      <!-- 18 -->
+      <article class="pat" id="consistency" data-skill="design-system">
+        <div>
+          <p class="nums">#5 · #28</p>
+          <h3><a href="#consistency">One token, everywhere</a></h3>
+          <p class="rule">Same thing, same look. Colours, radii and spacing come from DESIGN.md, not from whichever file was written last.</p>
+          <dl class="meta"><div><dt>Skill</dt><dd><code class="skill">design-system</code></dd></div><div><dt>Caught by</dt><dd><code>/design-md --check</code><code>/ux-review</code></dd></div></dl>
+        </div>
+        <div class="pair">
+          <div class="pane b"><div class="pane-h"><span class="tag def">default</span>drift</div>
+            <div class="mock"><p class="s">Three screens, three "primary" buttons:</p>
+              <div class="row"><span class="gb" style="background:#6366F1;border-radius:6px">Save</span><span class="gb" style="background:#4F46E5;border-radius:12px">Save</span><span class="gb" style="background:#3B82F6;border-radius:999px">Save</span></div>
+              <p class="s" style="margin-top:10px">#6366f1 · #4f46e5 · #3b82f6 hard-coded ×14</p></div>
+            <p class="pane-note"><b>Near-misses.</b> Each one a reasonable default, together a mess.</p></div>
+          <div class="pane a"><div class="pane-h"><span class="tag dec">decision</span>tokens</div>
+            <div class="mock"><p class="s">Every screen reads one source:</p>
+              <div class="row"><span class="pb">Save</span><span class="pb">Save</span><span class="pb">Save</span></div>
+              <p class="crumb" style="margin-top:10px">--signal · --radius-1: 2px · DESIGN.md</p></div>
+            <p class="pane-note"><b>Decided once.</b> The next session follows it too.</p></div>
+        </div>
+      </article>
+
+      <!-- 19 -->
+      <article class="pat" id="purpose" data-skill="visual-character">
+        <div>
+          <p class="nums">#6 · #18 · #24 · #47</p>
+          <h3><a href="#purpose">Colour means something, decoration earns its place</a></h3>
+          <p class="rule">One accent, used for the decision. Whitespace instead of boxes. Remove anything that doesn't help someone act.</p>
+          <dl class="meta"><div><dt>Skill</dt><dd><code class="skill">visual-character</code></dd></div><div><dt>Caught by</dt><dd><code>/restyle</code></dd></div></dl>
+        </div>
+        <div class="pair">
+          <div class="pane b"><div class="pane-h"><span class="tag def">default</span>ornament</div>
+            <div class="mock" style="text-align:center"><div style="font-size:18px">✨🚀</div><p class="t" style="background:linear-gradient(90deg,var(--spec-a),var(--spec-b));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:17px">Supercharge your workflow</p>
+              <div class="chipset" style="justify-content:center"><span style="background:rgba(99,102,241,.12)">⚡ Fast</span><span style="background:rgba(168,85,247,.12)">🔒 Secure</span><span style="background:rgba(236,72,153,.12)">📈 Scalable</span></div></div>
+            <p class="pane-note"><b>Gradient, emoji, three tints.</b> Colour that says nothing.</p></div>
+          <div class="pane a"><div class="pane-h"><span class="tag dec">decision</span>purpose</div>
+            <div class="mock"><p class="t">Close the books in a day, not a week.</p><p class="s" style="margin-top:6px">Reconciliation that matches 9 in 10 transactions before you open it.</p><div class="row"><span class="pb">Start a free month</span></div></div>
+            <p class="pane-note"><b>One claim, one accent.</b> The signal colour is the action.</p></div>
+        </div>
+      </article>
+
+      <!-- 20 -->
+      <article class="pat" id="intent" data-skill="intent-discovery">
+        <div>
+          <p class="nums">#40 · #41 · #50</p>
+          <h3><a href="#intent">Ask who it's for before drawing it</a></h3>
+          <p class="rule">Who uses this, what are they trying to get done, and what's the worst thing that can happen? Answered from the project when it can be, asked when it can't.</p>
+          <dl class="meta"><div><dt>Skill</dt><dd><code class="skill">intent-discovery</code></dd></div><div><dt>Caught by</dt><dd><code>/ux-design</code></dd></div></dl>
+        </div>
+        <div class="pair">
+          <div class="pane b"><div class="pane-h"><span class="tag def">default</span>"build a dashboard"</div>
+            <div class="mock"><p class="t">Dashboard</p>
+              <div class="row"><span class="ob">Users 1,204</span><span class="ob">Sessions 8.1k</span><span class="ob">Revenue $12k</span></div>
+              <div class="lines" aria-hidden="true"><i></i><i></i><i></i></div></div>
+            <p class="pane-note"><b>Four tiles and a chart.</b> For no one in particular.</p></div>
+          <div class="pane a"><div class="pane-h"><span class="tag dec">decision</span>intent first</div>
+            <div class="mock"><dl class="qa"><div><dt>Who</dt><dd>Finance lead, Monday morning</dd></div><div><dt>What</dt><dd>Approve this week's 12 timesheets</dd></div><div><dt>Worst</dt><dd>Approving 41 h billed as 14 h</dd></div></dl>
+              <div class="row"><span class="pb">Approve all 12</span><span class="tl">Review 1 flagged</span></div></div>
+            <p class="pane-note"><b>A job, not a template.</b> The worst case shapes the screen.</p></div>
+        </div>
+      </article>
+
+    </div>
+
+    <section id="index" aria-labelledby="h-index">
+      <div class="sec-head">
+        <div><p class="margin">All 50 principles</p><h2 id="h-index">Where each one lives.</h2></div>
+        <p>Every principle, mapped to the skill that enforces it and the command that checks it. Four can't be decided in code. They need real people and real data, so they're marked as out of scope.</p>
+      </div>
+      <div class="tbl">
+        <table>
+          <thead><tr><th scope="col">#</th><th scope="col">Principle</th><th scope="col">Skill</th><th scope="col">Command</th></tr></thead>
+          <tbody id="idx"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Considered</a>
+      <p class="tag-line">The frame is the default. The dot is the decision.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="commands.html">Commands</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="patterns.html">Patterns</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="install.html">Install</a></li>
+        <li><a href="https://github.com/rommelocon/considered/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/rommelocon/considered/blob/main/LICENSE">MIT license</a></li>
+      </ul>
+    </nav>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // [number, principle, skill, command, pattern anchor]
+  var P=[
+    [1,"Don't make users think","information-hierarchy","/ux-audit","one-primary"],
+    [2,"Reduce cognitive load","information-hierarchy","/ux-audit","fewer-choices"],
+    [3,"One primary action per screen","information-hierarchy","/ux-review","one-primary"],
+    [4,"Establish a strong visual hierarchy","information-hierarchy","/restyle","hierarchy"],
+    [5,"Be consistent","design-system","/design-md --check","consistency"],
+    [6,"Use whitespace generously","visual-character","/restyle","purpose"],
+    [7,"Design for accessibility","accessibility","/ux-fix","contrast-targets"],
+    [8,"Provide immediate feedback","feedback-affordance","/ux-fix","feedback"],
+    [9,"Prevent errors before they happen","form-ux","/ux-review","prevent-errors"],
+    [10,"Favor recognition over recall","feedback-affordance","/ux-audit","labelled-icons"],
+    [11,"Use progressive disclosure","form-ux","/ux-design","fewer-choices"],
+    [12,"Prioritize performance","",""],
+    [13,"Design for scanning","information-hierarchy","/ux-audit","hierarchy"],
+    [14,"Apply Fitts's Law","information-hierarchy","/ux-audit","one-primary"],
+    [15,"Apply Hick's Law","information-hierarchy","/ux-audit","fewer-choices"],
+    [16,"Apply Miller's Law","data-display","/ux-audit","data-display"],
+    [17,"Use Gestalt principles","information-hierarchy","/restyle","hierarchy"],
+    [18,"Use color with purpose","visual-character","/restyle","purpose"],
+    [19,"Use motion to explain","feedback-affordance","/ux-review","feedback"],
+    [20,"Design meaningful empty states","state-completeness","/ux-review","empty-state"],
+    [21,"Always include loading states","state-completeness","/ux-review","loading-state"],
+    [22,"Design for failures","state-completeness","/ux-review","error-offline"],
+    [23,"Design mobile-first","responsive","/ux-audit","mobile"],
+    [24,"Every element must have a purpose","visual-character","/restyle","purpose"],
+    [25,"Validate with user data","",""],
+    [26,"Prioritize clarity","information-hierarchy","/ux-review","one-primary"],
+    [27,"Write helpful microcopy","ux-copy","/ux-review","microcopy"],
+    [28,"Build and follow a design system","design-system","/design-md","consistency"],
+    [29,"Usability comes before delight","ux-auditor","/ux-audit",""],
+    [30,"Design for first-time users","state-completeness","/ux-design","empty-state"],
+    [31,"Maintain a clear information architecture","navigation","/ux-flow","where-am-i"],
+    [32,"Keep navigation predictable","navigation","/ux-flow","where-am-i"],
+    [33,"Respect platform conventions","accessibility","/ux-audit","contrast-targets"],
+    [34,"Minimize user input","form-ux","/ux-audit","short-forms"],
+    [35,"Use familiar icons with labels","feedback-affordance","/ux-audit","labelled-icons"],
+    [36,"Keep forms as short as possible","form-ux","/ux-audit","short-forms"],
+    [37,"Make destructive actions reversible","feedback-affordance","/ux-fix","undo"],
+    [38,"Ensure responsive layouts","responsive","/ux-audit","mobile"],
+    [39,"Optimize for readability","accessibility","/ux-fix","contrast-targets"],
+    [40,"Design with empathy","intent-discovery","/ux-design","intent"],
+    [41,"Focus on user goals, not business goals alone","intent-discovery","/ux-design","intent"],
+    [42,"Show progress for multi-step tasks","navigation","/ux-flow","progress"],
+    [43,"Keep interactions predictable","feedback-affordance","/ux-review","feedback"],
+    [44,"Test with real users regularly","",""],
+    [45,"Iterate continuously","",""],
+    [46,"Make important information immediately visible","information-hierarchy","/ux-audit","hierarchy"],
+    [47,"Reduce visual clutter","visual-character","/restyle","purpose"],
+    [48,"Use meaningful defaults","form-ux","/ux-audit","short-forms"],
+    [49,"Design for all states","state-completeness","/ux-review","loading-state"],
+    [50,"Can a first-time user complete this task without help?","intent-discovery","/ux-flow","intent"]
+  ];
+  var OUT={12:"Measure it in the real app. Loading states are covered, speed isn't.",25:"Needs analytics, not a linter.",44:"Needs people in the room.",45:"A habit. /ux-review on every diff helps."};
+
+  var tbody=document.getElementById('idx');
+  P.forEach(function(r){
+    var tr=document.createElement('tr');
+    tr.dataset.skill=r[2]||'out';
+    if(!r[2]) tr.className='out';
+    var name=r[4]?'<a href="#'+r[4]+'">'+r[1]+'</a>':r[1];
+    tr.innerHTML='<td class="n">'+r[0]+'</td><td>'+name+'</td>'+
+      (r[2]?'<td class="k"><code>'+r[2]+'</code></td><td class="c"><code>'+r[3]+'</code></td>'
+           :'<td class="k" colspan="2">Out of scope · '+OUT[r[0]]+'</td>');
+    tbody.appendChild(tr);
+  });
+
+  // filter chips, built from the skills the patterns use; selection lives in the URL hash
+  var pats=[].slice.call(document.querySelectorAll('.pat'));
+  var rows=[].slice.call(tbody.querySelectorAll('tr'));
+  var skills=[];
+  pats.forEach(function(p){p.dataset.skill.split(' ').forEach(function(s){if(skills.indexOf(s)<0)skills.push(s)})});
+  // a pattern also matches any secondary skill listed in its meta
+  pats.forEach(function(p){
+    var all=[].map.call(p.querySelectorAll('code.skill'),function(c){return c.textContent});
+    p.dataset.all=all.join(' ');
+    all.forEach(function(s){if(skills.indexOf(s)<0)skills.push(s)});
+  });
+  var chips=document.getElementById('chips'), count=document.getElementById('count');
+  function mk(value,label,n){
+    var b=document.createElement('button');
+    b.type='button';b.className='chip';b.dataset.value=value;
+    b.innerHTML=label+'<span class="n">'+n+'</span>';
+    b.addEventListener('click',function(){
+      try{history.replaceState(null,'',value?'#skill='+value:location.pathname+location.search)}catch(e){}
+      apply(value);
+    });
+    chips.appendChild(b);
+  }
+  mk('','All',pats.length);
+  skills.forEach(function(s){
+    mk(s,s,pats.filter(function(p){return p.dataset.all.split(' ').indexOf(s)>=0}).length);
+  });
+  function apply(v){
+    if(v&&skills.indexOf(v)<0) v='';
+    [].forEach.call(chips.children,function(c){c.setAttribute('aria-pressed',String(c.dataset.value===v))});
+    var shown=0;
+    pats.forEach(function(p){var on=!v||p.dataset.all.split(' ').indexOf(v)>=0;p.hidden=!on;if(on)shown++});
+    var rshown=0;
+    rows.forEach(function(r){var on=!v||r.dataset.skill===v;r.hidden=!on;if(on)rshown++});
+    count.textContent=v?shown+' of '+pats.length+' patterns and '+rshown+' of 50 principles use '+v+'.':pats.length+' patterns covering 46 of 50 principles.';
+    var on=chips.querySelector('[aria-pressed="true"]');
+    if(on&&window.revealInline) window.revealInline(on);
+  }
+  function fromHash(){var m=/skill=([\w-]+)/.exec(location.hash);return m?m[1]:''}
+  window.addEventListener('hashchange',function(){
+    if(/skill=/.test(location.hash)||!location.hash){apply(fromHash());return}
+    // jumping to a pattern that the current filter hides: clear the filter first
+    var t=document.getElementById(location.hash.slice(1));
+    if(t&&t.hidden){apply('');t.scrollIntoView()}
+  });
+  apply(fromHash());
+
+  // jumps and focus land below the sticky filter: publish its real height for scroll-padding-top
+  var filter=document.querySelector('.filter');
+  function setH(){document.documentElement.style.setProperty('--filter-h',filter.offsetHeight+'px')}
+  setH();
+  if('ResizeObserver' in window) new ResizeObserver(setH).observe(filter); else window.addEventListener('resize',setH);
+})();
+</script>
+<script src="site.js"></script>
+</body>
+</html>

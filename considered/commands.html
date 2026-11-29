@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Commands · Considered</title>
+<meta name="description" content="The 7 Considered commands: /restyle, /ux-audit, /ux-fix, /ux-design, /ux-review, /ux-flow and /design-md, with sample output and the severity scale they share.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+/* jump list */
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.jump a{display:inline-flex;align-items:center;min-height:36px;padding-inline:12px;border:1px solid var(--rule);font:500 13px var(--mono);text-decoration:none;border-radius:2px}
+.jump a:hover{border-color:var(--ink)}
+
+.cmds{border-top:1px solid var(--ink)}
+.cmd{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr) minmax(0,1fr);gap:40px;padding-block:36px;border-bottom:1px solid var(--rule);scroll-margin-top:24px}
+.cmd-name{font-family:var(--mono);font-size:22px;font-weight:500}
+.cmd-name a{text-decoration:none}
+.cmd-name a:hover{text-decoration:underline;text-decoration-color:var(--signal);text-underline-offset:5px}
+.cmd-name span{color:var(--muted);font-weight:400;font-size:14px;display:block;margin-top:4px}
+.cmd-name .stage{margin-top:14px;font-size:12px;color:var(--signal);text-transform:uppercase;letter-spacing:.04em}
+.cmd .what{max-width:34em}
+.cmd .when{margin-top:14px;font-size:15px;color:var(--muted)}
+.cmd .when b{font-weight:500;color:var(--signal);font-family:var(--mono);font-size:12px;margin-right:6px;text-transform:uppercase;letter-spacing:.04em}
+.cmd .uses{margin-top:14px;font-size:13px;color:var(--muted)}
+.cmd .uses a{font-family:var(--mono);font-size:12px;color:var(--ink);text-decoration-color:var(--rule);text-underline-offset:3px}
+
+/* severity */
+.sev td:first-child{font-family:var(--display);font-size:20px;white-space:nowrap}
+.sev table{min-width:560px}
+.pip{display:inline-block;width:10px;height:10px;margin-right:10px;vertical-align:1px;border:1.5px solid var(--signal)}
+.pip.f{background:var(--signal)}
+.pip.h{background:linear-gradient(90deg,var(--signal) 50%,transparent 50%)}
+
+.ci{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.ci ul{margin:0;padding-left:18px;color:var(--muted);display:grid;gap:8px}
+.ci ul code{color:var(--ink)}
+
+@media (max-width:900px){
+  .cmd{grid-template-columns:minmax(0,1fr);gap:16px}
+  .ci{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="40" cy="24" r="8" fill="var(--signal)"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Considered</a>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="commands.html" aria-current="page">Commands</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="patterns.html">Patterns</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="https://github.com/rommelocon/considered">GitHub<span class="ext" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </nav>
+    <a class="btn primary sm" href="install.html">Install</a>
+  </header>
+
+  <main id="main">
+    <div class="intro">
+      <div>
+        <p class="kicker">Commands · <b>you type these</b></p>
+        <h1>Seven commands, <em>one report shape.</em></h1>
+      </div>
+      <div>
+        <p class="lede">Each command runs the skills it needs and hands back a report in the same shape every time: <strong>what's wrong, where, and what to do</strong>, ranked so the top of the list is what matters.</p>
+        <nav class="jump" aria-label="Commands on this page">
+          <a href="#restyle">/restyle</a><a href="#ux-audit">/ux-audit</a><a href="#ux-fix">/ux-fix</a><a href="#ux-design">/ux-design</a><a href="#ux-review">/ux-review</a><a href="#ux-flow">/ux-flow</a><a href="#design-md">/design-md</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="cmds">
+      <article class="cmd" id="restyle" aria-labelledby="c-restyle">
+        <h2 class="cmd-name" id="c-restyle"><a href="#restyle">/restyle</a><span>[file · folder · route]</span><span class="stage">Any time</span></h2>
+        <div>
+          <p class="what">Reads the screen axis by axis (type, colour, space, finish) and says what is a decision and what is a default. Then applies your DESIGN.md, writing one first if you have none, and hands back the before and after, with paired screenshots in light and dark. Logic and structure stay untouched.</p>
+          <p class="when"><b>When</b>The UI works but looks like every other AI-built app.</p>
+          <p class="uses">Uses <a href="skills.html#visual-character">visual-character</a> · <a href="skills.html#design-system">design-system</a> · <a href="skills.html#accessibility">accessibility</a></p>
+        </div>
+<pre class="out"><span class="h">| Axis   | Before          | After        |</span>
+| Type   | <span class="s">system-ui</span>       | Fraunces/IS  |
+| Colour | <span class="s">indigo-500</span>      | signal       |
+| Space  | <span class="s">p-4 everywhere</span>  | 4/8/16/32    |
+| Finish | <span class="s">rounded-2xl</span>     | 2px, rules   |
+<span class="h">Out of scope: none</span></pre>
+      </article>
+
+      <article class="cmd" id="ux-audit" aria-labelledby="c-ux-audit">
+        <h2 class="cmd-name" id="c-ux-audit"><a href="#ux-audit">/ux-audit</a><span>&lt;file · URL · screenshot&gt;</span><span class="stage">After it ships</span></h2>
+        <div>
+          <p class="what">A prioritized, actionable audit. Issues ranked by severity, each tied to a specific element with a fix you can apply, the top three first, and what already works. URLs are opened and checked at 360, 375 and 1280 px when a browser tool is available.</p>
+          <p class="when"><b>When</b>On a screen already shipped, yours or anyone's.</p>
+          <p class="uses">Uses <a href="skills.html#ux-auditor">ux-auditor</a> and every skill as a lens · <code>--format json</code></p>
+        </div>
+<pre class="out"><span class="h">## Top 3</span>
+1 <span class="s">Blocker</span> "Pay now" fires twice
+  checkout.tsx:88 → disable on submit
+2 <span class="s">Major</span>   no empty state on orders
+3 <span class="s">Major</span>   errors clear the card form
+<span class="h">## What already works</span>
+- one primary action per step</pre>
+      </article>
+
+      <article class="cmd" id="ux-fix" aria-labelledby="c-ux-fix">
+        <h2 class="cmd-name" id="c-ux-fix"><a href="#ux-fix">/ux-fix</a><span>&lt;file · folder · route · URL&gt;</span><span class="stage">After it ships</span></h2>
+        <div>
+          <p class="what">The audit, then the fixes. Blockers and Majors always, Minors and Polish when the change is local and safe. Every change is mapped to its finding and re-checked (contrast, rendered widths, tests), and anything that needs a product decision or a backend change is listed as open, with why.</p>
+          <p class="when"><b>When</b>You've seen the audit and want it fixed, not listed.</p>
+          <p class="uses">Uses <a href="skills.html#ux-auditor">ux-auditor</a> in fix mode</p>
+        </div>
+<pre class="out"><span class="h">## Fixed</span>
+<span class="s">Blocker</span> delete icon is a div
+  index.html:41 → &lt;button aria-label&gt;
+<span class="s">Major</span>   muted text 2.53:1 → 5.98:1
+<span class="h">## Open</span>
+<span class="s">Blocker</span> no undo — needs an endpoint</pre>
+      </article>
+
+      <article class="cmd" id="ux-design" aria-labelledby="c-ux-design">
+        <h2 class="cmd-name" id="c-ux-design"><a href="#ux-design">/ux-design</a><span>&lt;feature&gt;</span><span class="stage">Before you build</span></h2>
+        <div>
+          <p class="what">Wireframe and spec before you implement, via the ux-designer sub-agent. It asks who the screen is for and what can go wrong, only when your project doesn't already say. You get a wireframe, the component spec, every state and the accessibility callouts. No code until you say go.</p>
+          <p class="when"><b>When</b>Before you build a new screen or feature.</p>
+          <p class="uses">Uses <a href="skills.html#intent-discovery">intent-discovery</a> · <a href="skills.html#state-completeness">state-completeness</a> · <a href="skills.html#information-hierarchy">information-hierarchy</a></p>
+        </div>
+<pre class="out">┌ Timesheets · week 48 ──────┐
+│ Ana R.   38.5h   [Approve] │
+│ Ben T.   41.0h ⚠ [Review]  │
+├────────────────────────────┤
+│        [<span class="s">Approve all 12</span>]     │
+└────────────────────────────┘
+<span class="h">States: loading empty error partial</span>
+<span class="h">Say go to implement.</span></pre>
+      </article>
+
+      <article class="cmd" id="ux-review" aria-labelledby="c-ux-review">
+        <h2 class="cmd-name" id="c-ux-review"><a href="#ux-review">/ux-review</a><span>[base ref]</span><span class="stage">Before merge</span></h2>
+        <div>
+          <p class="what">A UX pass on your current diff before merge. It reads the UI files in the diff and checks states, hierarchy, feedback, forms, copy and accessibility. Findings come as must fix, should fix and nice to fix, each with its file and line.</p>
+          <p class="when"><b>When</b>On your diff, before you merge it.</p>
+          <p class="uses">Base branch and blocking severities set in <a href="install.html#config">.claude/considered.json</a> · <code>--format json</code></p>
+        </div>
+<pre class="out"><span class="h">## Must fix</span>
+- <span class="s">InviteForm.tsx:42</span> no error state
+<span class="h">## Should fix</span>
+- Modal.tsx:17 #6366f1 bypasses token
+<span class="h">## Nice to fix</span>
+- "Submit" → "Send invite"</pre>
+      </article>
+
+      <article class="cmd" id="ux-flow" aria-labelledby="c-ux-flow">
+        <h2 class="cmd-name" id="c-ux-flow"><a href="#ux-flow">/ux-flow</a><span>&lt;flow&gt;</span><span class="stage">Across screens</span></h2>
+        <div>
+          <p class="what">Maps a multi-screen flow from your routes, links, redirects and guards, then checks what breaks between screens: entry points, return paths, Back and refresh, escape, progress, recovery from every error, dead ends.</p>
+          <p class="when"><b>When</b>A task spans more than one screen, like sign-up, checkout or onboarding.</p>
+          <p class="uses">Uses <a href="skills.html#navigation">navigation</a> · <a href="skills.html#state-completeness">state-completeness</a> · <a href="skills.html#form-ux">form-ux</a></p>
+        </div>
+<pre class="out">cart ─▶ sign-in ─▶ shipping ─▶ pay
+          <span class="s">✗ no returnTo</span>         │ declined
+                                <span class="s">✗ dead end</span>
+<span class="s">Blocker</span> Back from pay clears address</pre>
+      </article>
+
+      <article class="cmd" id="design-md" aria-labelledby="c-design-md">
+        <h2 class="cmd-name" id="c-design-md"><a href="#design-md">/design-md</a><span>[--check]</span><span class="stage">At the start</span></h2>
+        <div>
+          <p class="what">Writes DESIGN.md from the tokens already in your code plus a direction for the product, without touching a component. With <code>--check</code>, it reports drift instead: tokens in code but not in the doc, doc tokens never used, hard-coded colours that bypass both, and contrast claims that are out of date.</p>
+          <p class="when"><b>When</b>At the start of a project, or when the doc and the code have drifted apart.</p>
+          <p class="uses">Uses <a href="skills.html#visual-character">visual-character</a> · <a href="skills.html#design-system">design-system</a></p>
+        </div>
+<pre class="out"><span class="h">## In code, not in DESIGN.md</span>
+- --radius-2   tokens.css:1
+<span class="h">## Used but never defined</span>
+- <span class="s">--muted</span>      App.tsx:2
+<span class="h">## Hard-coded values</span>
+#e5e7eb ×14 → --rule</pre>
+      </article>
+    </div>
+
+    <section id="severity" aria-labelledby="h-sev">
+      <div class="sec-head">
+        <div><p class="margin">One scale, everywhere</p><h2 id="h-sev">How bad is it?</h2></div>
+        <p>Audits use four levels. Reviews fold them into three buckets you can act on before merge.</p>
+      </div>
+      <div class="tbl sev" data-scroll-label="Severity scale">
+        <table>
+          <thead><tr><th scope="col">Audit</th><th scope="col">Review</th><th scope="col">Means</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pip f" aria-hidden="true"></span>Blocker</td><td>Must fix</td><td>Someone can't finish the task, loses data, or can't use it with a keyboard or screen reader.</td></tr>
+            <tr><td><span class="pip f" aria-hidden="true"></span>Major</td><td>Must / should fix</td><td>Finishes with real friction or error risk. A state is missing.</td></tr>
+            <tr><td><span class="pip h" aria-hidden="true"></span>Minor</td><td>Should fix</td><td>Slows people down or confuses them.</td></tr>
+            <tr><td><span class="pip" aria-hidden="true"></span>Polish</td><td>Nice to fix</td><td>Works, but reads as a default.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-ci">
+      <div class="sec-head">
+        <div><p class="margin">In CI</p><h2 id="h-ci">The same findings, as data.</h2></div>
+        <p><code>/ux-review</code> and <code>/ux-audit</code> take <code>--format json</code>. <code>scripts/findings.mjs</code> turns that into annotations, a pull request review, or a failing check.</p>
+      </div>
+      <div class="ci">
+        <ul>
+          <li><code>--to sarif</code> inline annotations through code scanning</li>
+          <li><code>--to github-review</code> a review with inline comments</li>
+          <li><code>--to markdown</code> a summary comment</li>
+          <li><code>--fail-on-must-fix</code> exits 2 when anything is must fix</li>
+        </ul>
+        <div class="term">
+          <div class="term-h"><span>In a workflow step</span><button class="copy" type="button" data-copy="node .considered-plugin/scripts/findings.mjs findings.json --fail-on-must-fix --to markdown">Copy</button></div>
+          <pre><span class="p">$ </span>node .considered-plugin/scripts/findings.mjs \
+    findings.json --fail-on-must-fix --to markdown</pre>
+        </div>
+      </div>
+      <p style="margin-top:24px"><a class="textlink" href="install.html#ci">Set up the GitHub workflow</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Considered</a>
+      <p class="tag-line">The frame is the default. The dot is the decision.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="commands.html">Commands</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="patterns.html">Patterns</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="install.html">Install</a></li>
+        <li><a href="https://github.com/rommelocon/considered/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/rommelocon/considered/blob/main/LICENSE">MIT license</a></li>
+      </ul>
+    </nav>
+  </footer>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

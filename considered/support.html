@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Support · Considered</title>
+  <meta name="description"
+    content="Considered is free and open source under the MIT license. If it helps you, you can support its development through PayPal, Bitcoin or Ethereum.">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    /* Two panels on a ruled sheet: the free plugin, and ways to support it. */
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      border-top: 1px solid var(--ink);
+      border-left: 1px solid var(--rule)
+    }
+
+    .plan {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 28px;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      min-width: 0
+    }
+
+    .plan.current {
+      box-shadow: inset 0 3px 0 var(--signal)
+    }
+
+    .plan-h {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px
+    }
+
+    .plan h2 {
+      font-size: 30px
+    }
+
+    .plan .badge {
+      font: 500 11px var(--mono);
+      color: var(--signal);
+      text-transform: uppercase;
+      letter-spacing: .05em
+    }
+
+    .price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px
+    }
+
+    .price b {
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: 56px;
+      line-height: 1
+    }
+
+    .price span {
+      color: var(--muted);
+      font-size: 15px
+    }
+
+    .plan .desc {
+      color: var(--muted);
+      font-size: 15px
+    }
+
+    .inc {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+      font-size: 15px
+    }
+
+    .inc li {
+      position: relative;
+      padding-left: 26px
+    }
+
+    .inc li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .55em;
+      width: 10px;
+      height: 10px;
+      background: var(--signal)
+    }
+
+    .plan .btn {
+      align-self: flex-start
+    }
+
+    .plan.current .btn {
+      margin-top: auto
+    }
+
+    .plan.give {
+      background: var(--paper-2)
+    }
+
+    .plan.give .desc {
+      color: var(--ink)
+    }
+
+    .give-list {
+      display: grid;
+      gap: 14px
+    }
+
+    /* wallet addresses are long: wrap them instead of scrolling so the whole address is visible */
+    .give-list .term pre {
+      white-space: pre-wrap;
+      word-break: break-all;
+      overflow-x: visible
+    }
+
+    .give .note {
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    .faq {
+      border-top: 1px solid var(--ink)
+    }
+
+    .faq div {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      gap: 32px;
+      padding-block: 22px;
+      border-bottom: 1px solid var(--rule)
+    }
+
+    .faq dt {
+      font-family: var(--display);
+      font-size: 22px;
+      line-height: 1.25
+    }
+
+    .faq dd {
+      margin: 0;
+      color: var(--muted)
+    }
+
+    .faq dd code {
+      color: var(--ink)
+    }
+
+    @media (max-width:900px) {
+      .faq div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px
+      }
+    }
+
+    @media (max-width:600px) {
+      .plan {
+        padding: 24px 16px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 64 64">
+      <rect x="6" y="6" width="52" height="52" fill="none" stroke="currentColor" stroke-width="5" />
+      <circle cx="40" cy="24" r="8" fill="var(--signal)" />
+    </symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="index.html"><svg aria-hidden="true">
+          <use href="#mark" />
+        </svg>Considered</a>
+      <nav aria-label="Site">
+        <ul>
+          <li><a href="commands.html">Commands</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="patterns.html">Patterns</a></li>
+          <li><a href="support.html" aria-current="page">Support</a></li>
+          <li><a href="https://github.com/rommelocon/considered">GitHub<span class="ext" aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </nav>
+      <a class="btn primary sm" href="install.html">Install</a>
+    </header>
+
+    <main id="main">
+      <div class="intro">
+        <div>
+          <p class="kicker">Support · <b>free forever</b></p>
+          <h1>Support.</h1>
+        </div>
+        <p class="lede">The plugin is <strong>free and open source</strong>, with nothing held back. If it saves you
+          time, a donation helps keep it maintained.</p>
+      </div>
+
+      <div class="plans">
+        <article class="plan current" aria-labelledby="p-open">
+          <div class="plan-h">
+            <h2 id="p-open">Open source</h2><span class="badge">Everything</span>
+          </div>
+          <div class="price"><b>$0</b><span>MIT license</span></div>
+          <p class="desc">For anyone building UI with Claude Code, alone or on a team.</p>
+          <ul class="inc">
+            <li>All 7 commands, including <code>/ux-review</code> in CI</li>
+            <li>All 13 skills, loaded automatically</li>
+            <li>Contrast, layout and token-drift scripts</li>
+            <li>Opt-in guardrail hooks</li>
+            <li>Use it at work, fork it, change it</li>
+          </ul>
+          <a class="btn primary" href="install.html">Install the plugin</a>
+        </article>
+
+        <!-- DONATIONS: replace the three placeholders below with your real PayPal link and wallet addresses.
+           Each address appears twice: in data-copy (what the Copy button copies) and in the <pre> (what people read). -->
+        <article class="plan give" aria-labelledby="p-give">
+          <div class="plan-h">
+            <h2 id="p-give">Support the work</h2>
+          </div>
+          <p class="desc">Any amount, once. Donations are optional and don't unlock anything; the plugin is the same for
+            everyone.</p>
+          <a class="btn primary" href="https://paypal.me/rjintoki">Donate with PayPal<span class="ext"
+              aria-hidden="true">↗</span></a>
+          <div class="give-list">
+            <div class="term">
+              <div class="term-h"><span>Bitcoin (BTC)</span><button class="copy" type="button"
+                  aria-label="Copy Bitcoin address" data-copy="1LvnDyQhqbiwZh2QgrWUUvshoHzZ7VXVYC">Copy</button></div>
+              <pre>1LvnDyQhqbiwZh2QgrWUUvshoHzZ7VXVYC</pre>
+            </div>
+            <div class="term">
+              <div class="term-h"><span>Ethereum (ETH)</span><button class="copy" type="button"
+                  aria-label="Copy Ethereum address"
+                  data-copy="0x72dc550c2b8af98ebd1250b344adb9d5d733c9d4">Copy</button></div>
+              <pre>0x72dc550c2b8af98ebd1250b344adb9d5d733c9d4</pre>
+            </div>
+          </div>
+          <p class="note">Send only BTC to the Bitcoin address and only ETH (Ethereum mainnet) to the Ethereum address.
+            Crypto sent to the wrong network can't be recovered.</p>
+        </article>
+      </div>
+
+      <section aria-labelledby="h-faq">
+        <div class="sec-head">
+          <div>
+            <p class="margin">Questions</p>
+            <h2 id="h-faq">Before you install.</h2>
+          </div>
+        </div>
+        <dl class="faq">
+          <div>
+            <dt>Is it really everything?</dt>
+            <dd>Yes. The repository is the product: commands, skills, the ux-designer sub-agent, scripts, hooks and
+              evals. There are no paid plans.</dd>
+          </div>
+          <div>
+            <dt>What does a donation get me?</dt>
+            <dd>Nothing extra in the plugin. It pays for the time spent fixing issues, adding skills and keeping up with
+              Claude Code.</dd>
+          </div>
+          <div>
+            <dt>What does it cost to run?</dt>
+            <dd>Nothing on top of Claude Code. Commands run in your session and use your usual Claude Code plan or API
+              usage.</dd>
+          </div>
+          <div>
+            <dt>Do I need an API key?</dt>
+            <dd>Only for CI. The GitHub workflow runs Claude Code headless, so it needs an
+              <code>ANTHROPIC_API_KEY</code> secret.
+            </dd>
+          </div>
+          <div>
+            <dt>Can my company use it?</dt>
+            <dd>Yes. MIT lets you use, change and redistribute it, including commercially. Keep the license notice.</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        <a class="brand" href="index.html"><svg aria-hidden="true">
+            <use href="#mark" />
+          </svg>Considered</a>
+        <p class="tag-line">The frame is the default. The dot is the decision.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="commands.html">Commands</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="patterns.html">Patterns</a></li>
+          <li><a href="support.html">Support</a></li>
+          <li><a href="install.html">Install</a></li>
+          <li><a href="https://github.com/rommelocon/considered/blob/main/CHANGELOG.md">Changelog</a></li>
+          <li><a href="https://github.com/rommelocon/considered/blob/main/LICENSE">MIT license</a></li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+  <script src="site.js"></script>
+</body>
+
+</html>

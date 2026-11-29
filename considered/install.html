@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Install · Considered</title>
+<meta name="description" content="Install the Considered plugin for Claude Code, configure it with .claude/considered.json, and run /ux-review in CI.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.ways{display:grid;gap:24px}
+.way{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:40px;align-items:start}
+.way h3{font-size:22px;line-height:1.2}
+.way p{margin-top:8px;font-size:15px;color:var(--muted)}
+.way .rec{display:inline-block;margin-top:10px;font:500 11px var(--mono);color:var(--signal);text-transform:uppercase;letter-spacing:.05em}
+
+.first{list-style:none;margin:0;padding:0;counter-reset:s;border-top:1px solid var(--ink)}
+.first li{display:grid;grid-template-columns:56px minmax(0,240px) minmax(0,1fr);gap:24px;padding-block:20px;border-bottom:1px solid var(--rule);counter-increment:s;align-items:baseline}
+.first li::before{content:counter(s,decimal-leading-zero);font:500 12px var(--mono);color:var(--signal)}
+.first code.c{font-size:16px;font-weight:500}
+.first p{color:var(--muted);font-size:15px}
+
+.cfg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:start}
+.cfg table{min-width:520px}
+.cfg td:first-child{white-space:nowrap}
+
+.steps{margin:0;padding-left:20px;display:grid;gap:10px;color:var(--muted)}
+.steps code{color:var(--ink)}
+
+@media (max-width:900px){
+  .way,.cfg{grid-template-columns:minmax(0,1fr);gap:14px}
+  .first li{grid-template-columns:40px minmax(0,1fr);gap:8px 16px}
+  .first li p{grid-column:2}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="40" cy="24" r="8" fill="var(--signal)"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Considered</a>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="commands.html">Commands</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="patterns.html">Patterns</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="https://github.com/rommelocon/considered">GitHub<span class="ext" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </nav>
+    <a class="btn primary sm" href="install.html" aria-current="page">Install</a>
+  </header>
+
+  <main id="main">
+    <div class="intro">
+      <div>
+        <p class="kicker">Install · <b>two lines</b></p>
+        <h1>Install Considered.</h1>
+      </div>
+      <p class="lede">Runs inside <strong>Claude Code</strong>, in any project. Commands work as <code>/restyle</code>, or <code>/considered:restyle</code> if another plugin uses the same name.</p>
+    </div>
+
+    <div class="ways">
+      <div class="way">
+        <div><h3>From GitHub</h3><span class="rec">Recommended</span><p>Adds the marketplace, then installs the plugin. Updates come through <code>/plugin</code>.</p></div>
+        <div class="term">
+          <div class="term-h"><span>Inside Claude Code</span><button class="copy" type="button" data-copy="/plugin marketplace add rommelocon/considered&#10;/plugin install considered@considered">Copy</button></div>
+          <pre><span class="p">› </span>/plugin marketplace add rommelocon/considered
+<span class="p">› </span>/plugin install considered@considered</pre>
+        </div>
+      </div>
+      <div class="way">
+        <div><h3>From a local clone</h3><p>For contributing, or pinning a version you've read.</p></div>
+        <div class="term">
+          <div class="term-h"><span>Inside Claude Code</span><button class="copy" type="button" data-copy="/plugin marketplace add ./considered&#10;/plugin install considered@considered">Copy</button></div>
+          <pre><span class="p">› </span>/plugin marketplace add ./considered
+<span class="p">› </span>/plugin install considered@considered</pre>
+        </div>
+      </div>
+      <div class="way">
+        <div><h3>One session, no install</h3><p>Try it on one project without changing anything.</p></div>
+        <div class="term">
+          <div class="term-h"><span>Terminal</span><button class="copy" type="button" data-copy="claude --plugin-dir ./considered">Copy</button></div>
+          <pre><span class="p">$ </span>claude --plugin-dir ./considered</pre>
+        </div>
+      </div>
+    </div>
+
+    <section aria-labelledby="h-first">
+      <div class="sec-head">
+        <div><p class="margin">Then</p><h2 id="h-first">Your first ten minutes.</h2></div>
+        <p>Pick the one that matches where your project is.</p>
+      </div>
+      <ol class="first">
+        <li><code class="c">/design-md</code><p>New project, or no DESIGN.md yet. Writes it from your tokens without touching a component.</p></li>
+        <li><code class="c">/ux-audit src/app</code><p>A screen already exists. Get the top three problems, ranked, with the element and the fix.</p></li>
+        <li><code class="c">/ux-review</code><p>You have a branch open. Check the diff for missing states, hierarchy, copy and accessibility before merge.</p></li>
+        <li><code class="c">/ux-design invoices</code><p>About to build something new. Get the wireframe, spec and every state first.</p></li>
+      </ol>
+      <p style="margin-top:24px"><a class="textlink" href="commands.html">What every command does</a></p>
+    </section>
+
+    <section id="config" aria-labelledby="h-config">
+      <div class="sec-head">
+        <div><p class="margin">Optional</p><h2 id="h-config">Configuration.</h2></div>
+        <p>Everything works without it. Put <code>.claude/considered.json</code> in your project when you want to change the defaults. <code>node scripts/config.mjs</code> prints the effective settings and flags invalid values.</p>
+      </div>
+      <div class="cfg">
+        <div class="term">
+          <div class="term-h"><span>.claude/considered.json</span><button class="copy" type="button" data-copy='{&#10;  "guardrails": true,&#10;  "review": { "base": "develop", "block": ["Blocker"] },&#10;  "ignore": ["src/generated/**", "vendor/**"]&#10;}'>Copy</button></div>
+          <pre data-scroll-label="Example .claude/considered.json">{
+  "guardrails": true,
+  "review": { "base": "develop", "block": ["Blocker"] },
+  "ignore": ["src/generated/**", "vendor/**"]
+}</pre>
+        </div>
+        <div class="tbl" data-scroll-label="Configuration keys">
+          <table>
+            <thead><tr><th scope="col">Key</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>guardrails</code></td><td><code>false</code></td><td>Loads DESIGN.md at session start and flags raw colours, palette classes and unknown fonts after every UI edit. Never blocks. <code>CONSIDERED_GUARDRAILS=1</code> turns it on for one session.</td></tr>
+              <tr><td><code>review.base</code></td><td><code>main</code>, then <code>master</code></td><td>The branch <code>/ux-review</code> compares against.</td></tr>
+              <tr><td><code>review.block</code></td><td><code>["Blocker", "Major"]</code></td><td>Which severities count as must fix.</td></tr>
+              <tr><td><code>ignore</code></td><td>none</td><td>Path globs nothing reports on: generated code, vendored UI kits.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="ci" aria-labelledby="h-ci">
+      <div class="sec-head">
+        <div><p class="margin">CI</p><h2 id="h-ci">Review every pull request.</h2></div>
+        <p>A ready workflow ships in the repo: <code>docs/examples/ux-review.yml</code>. Copy it to <code>.github/workflows/</code> and add an <code>ANTHROPIC_API_KEY</code> secret.</p>
+      </div>
+      <ol class="steps">
+        <li>Runs <code>/considered:ux-review origin/&lt;base&gt; --format json</code> on pull requests that touch UI files.</li>
+        <li>Uploads SARIF, so findings show as inline annotations.</li>
+        <li>Posts a review with inline comments for must fix and should fix, or a summary comment when a line is outside the diff.</li>
+        <li>Fails the check when anything is must fix, using <code>review.block</code> from your config.</li>
+      </ol>
+      <div class="cta">
+        <a class="btn" href="https://github.com/rommelocon/considered/blob/main/docs/examples/ux-review.yml">View the workflow on GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Considered</a>
+      <p class="tag-line">The frame is the default. The dot is the decision.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="commands.html">Commands</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="patterns.html">Patterns</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="install.html">Install</a></li>
+        <li><a href="https://github.com/rommelocon/considered/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/rommelocon/considered/blob/main/LICENSE">MIT license</a></li>
+      </ul>
+    </nav>
+  </footer>
+</div>
+<script src="site.js"></script>
+</body>
+</html>
