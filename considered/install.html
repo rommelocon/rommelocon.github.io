@@ -68,7 +68,7 @@
 
     <div class="ways">
       <div class="way">
-        <div><h3>From GitHub</h3><span class="rec">Recommended</span><p>Adds the marketplace, then installs the plugin. Updates come through <code>/plugin</code>.</p></div>
+        <div><h3>From GitHub</h3><span class="rec">Recommended</span><p>The repository is private for now, so this works only with access to it. Adds the marketplace, then installs the plugin. Updates come through <code>/plugin</code>.</p></div>
         <div class="term">
           <div class="term-h"><span>Inside Claude Code</span><button class="copy" type="button" data-copy="/plugin marketplace add rommelocon/considered&#10;/plugin install considered@considered">Copy</button></div>
           <pre><span class="p">› </span>/plugin marketplace add rommelocon/considered
@@ -137,7 +137,7 @@
     <section id="ci" aria-labelledby="h-ci">
       <div class="sec-head">
         <div><p class="margin">CI</p><h2 id="h-ci">Review every pull request.</h2></div>
-        <p>A ready workflow ships in the repo: <code>docs/examples/ux-review.yml</code>. Copy it to <code>.github/workflows/</code> and add an <code>ANTHROPIC_API_KEY</code> secret.</p>
+        <p>A ready workflow ships with the plugin at <code>docs/examples/ux-review.yml</code>. The repository is private for now, so you need access to get it. Copy it to <code>.github/workflows/</code> and add an <code>ANTHROPIC_API_KEY</code> secret.</p>
       </div>
       <ol class="steps">
         <li>Runs <code>/considered:ux-review origin/&lt;base&gt; --format json</code> on pull requests that touch UI files.</li>
