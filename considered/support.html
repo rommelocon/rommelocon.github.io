@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Support · Considered</title>
+  <title>Pricing · Considered</title>
   <meta name="description"
-    content="Considered is free and open source under the MIT license. If it helps you, you can support its development through PayPal, Bitcoin or Ethereum.">
+    content="Considered comes free on GitHub (/ux-audit and 6 skills, MIT) or as Considered Pro on Agensi: all 7 commands, 13 skills, scripts and guardrails for $29 once.">
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -195,7 +195,7 @@
           <li><a href="commands.html">Commands</a></li>
           <li><a href="skills.html">Skills</a></li>
           <li><a href="patterns.html">Patterns</a></li>
-          <li><a href="support.html" aria-current="page">Support</a></li>
+          <li><a href="support.html" aria-current="page">Pricing</a></li>
           <li><a href="https://github.com/rommelocon/considered">GitHub<span class="ext" aria-hidden="true">↗</span></a>
           </li>
         </ul>
@@ -206,28 +206,48 @@
     <main id="main">
       <div class="intro">
         <div>
-          <p class="kicker">Support · <b>free forever</b></p>
-          <h1>Support.</h1>
+          <p class="kicker">Pricing · <b>free to start</b></p>
+          <h1>Free, or <em>Pro.</em></h1>
         </div>
-        <p class="lede">The plugin is <strong>free and open source</strong>, with nothing held back. If it saves you
-          time, a donation helps keep it maintained.</p>
+        <p class="lede">Start with the <strong>free edition</strong>: an audit and the six skills behind it. When you
+          want the fixes, the design work and the review before merge, <strong>Considered Pro</strong> is one payment.</p>
       </div>
 
       <div class="plans">
-        <article class="plan current" aria-labelledby="p-open">
+        <article class="plan" aria-labelledby="p-free">
           <div class="plan-h">
-            <h2 id="p-open">Open source</h2><span class="badge">Everything</span>
+            <h2 id="p-free">Free</h2><span class="badge">On GitHub</span>
           </div>
           <div class="price"><b>$0</b><span>MIT license</span></div>
-          <p class="desc">For anyone building UI with Claude Code, alone or on a team.</p>
+          <p class="desc">Find out what's wrong with a screen, and have Claude follow the core rules while it writes UI.</p>
           <ul class="inc">
-            <li>All 7 commands, including <code>/ux-review</code> in CI</li>
-            <li>All 13 skills, loaded automatically</li>
-            <li>Contrast, layout and token-drift scripts</li>
-            <li>Opt-in guardrail hooks</li>
+            <li><code>/ux-audit</code>: findings ranked by severity, each with its element and a fix</li>
+            <li>6 skills: Intent Discovery, Information Hierarchy, State Completeness, Feedback &amp; Affordance, UX Copy,
+              UX Auditor</li>
+            <li><code>--format json</code> output for CI</li>
             <li>Use it at work, fork it, change it</li>
           </ul>
-          <a class="btn primary" href="install.html">Install the plugin</a>
+          <a class="btn" href="install.html">Install the free edition</a>
+        </article>
+
+        <!-- Replace https://www.agensi.io with the Considered Pro listing URL once it's live (also in index, install). -->
+        <article class="plan current" aria-labelledby="p-pro">
+          <div class="plan-h">
+            <h2 id="p-pro">Pro</h2><span class="badge">On Agensi</span>
+          </div>
+          <div class="price"><b>$29</b><span>once, all 21 packages</span></div>
+          <p class="desc">Everything in Free, plus the commands that fix, design, review and restyle.</p>
+          <ul class="inc">
+            <li><code>/restyle</code>, <code>/ux-fix</code>, <code>/ux-design</code>, <code>/ux-review</code>,
+              <code>/ux-flow</code>, <code>/design-md</code></li>
+            <li>7 more skills: Accessibility, Responsive, Form UX, Navigation, Data Display, Visual Character, Design
+              System</li>
+            <li>Computed contrast, layouts rendered at 360/375/1280&nbsp;px, token drift</li>
+            <li>Guardrail hooks and <code>/ux-review</code> in CI</li>
+            <li>Paid skills also sold one by one, $5–9 each</li>
+          </ul>
+          <a class="btn primary" href="https://www.agensi.io">Get Considered Pro<span class="ext"
+              aria-hidden="true">↗</span></a>
         </article>
 
         <!-- DONATIONS: replace the three placeholders below with your real PayPal link and wallet addresses.
@@ -236,8 +256,8 @@
           <div class="plan-h">
             <h2 id="p-give">Support the work</h2>
           </div>
-          <p class="desc">Any amount, once. Donations are optional and don't unlock anything; the plugin is the same for
-            everyone.</p>
+          <p class="desc">Using the free edition and want to say thanks? Any amount, once. Donations don't unlock
+            anything.</p>
           <a class="btn primary" href="https://paypal.me/rjintoki">Donate with PayPal<span class="ext"
               aria-hidden="true">↗</span></a>
           <div class="give-list">
@@ -267,14 +287,19 @@
         </div>
         <dl class="faq">
           <div>
-            <dt>Is it really everything?</dt>
-            <dd>Yes. The repository is the product: commands, skills, the ux-designer sub-agent, scripts, hooks and
-              evals. There are no paid plans.</dd>
+            <dt>What's the difference?</dt>
+            <dd>Free tells you what's wrong with a screen. Pro also fixes it, designs new screens before they're
+              built, reviews your diff before merge, and measures contrast and layout instead of eyeballing them.</dd>
           </div>
           <div>
-            <dt>What does a donation get me?</dt>
-            <dd>Nothing extra in the plugin. It pays for the time spent fixing issues, adding skills and keeping up with
-              Claude Code.</dd>
+            <dt>Is Pro a subscription?</dt>
+            <dd>No. $29 once for the bundle, with updates included: Agensi gives buyers the newest version on their
+              next use.</dd>
+          </div>
+          <div>
+            <dt>Do free and Pro work together?</dt>
+            <dd>Yes. Pro adds to the free skills. With Pro installed, <code>/ux-audit</code> uses the extra lenses
+              automatically.</dd>
           </div>
           <div>
             <dt>What does it cost to run?</dt>
@@ -283,13 +308,14 @@
           </div>
           <div>
             <dt>Do I need an API key?</dt>
-            <dd>Only for CI. The GitHub workflow runs Claude Code headless, so it needs an
+            <dd>Only for CI (Pro). The GitHub workflow runs Claude Code headless, so it needs an
               <code>ANTHROPIC_API_KEY</code> secret.
             </dd>
           </div>
           <div>
             <dt>Can my company use it?</dt>
-            <dd>Yes. MIT lets you use, change and redistribute it, including commercially. Keep the license notice.</dd>
+            <dd>Yes. The free edition is MIT: use, change and redistribute it, including commercially. Pro is licensed
+              per buyer under Agensi's terms.</dd>
           </div>
         </dl>
       </section>
@@ -307,10 +333,10 @@
           <li><a href="commands.html">Commands</a></li>
           <li><a href="skills.html">Skills</a></li>
           <li><a href="patterns.html">Patterns</a></li>
-          <li><a href="support.html">Support</a></li>
+          <li><a href="support.html">Pricing</a></li>
           <li><a href="install.html">Install</a></li>
           <li><a href="https://github.com/rommelocon/considered/blob/main/CHANGELOG.md">Changelog</a></li>
-          <li><a href="https://github.com/rommelocon/considered/blob/main/LICENSE">MIT license</a></li>
+          <li><a href="https://github.com/rommelocon/considered/blob/main/LICENSE">License</a></li>
         </ul>
       </nav>
     </footer>

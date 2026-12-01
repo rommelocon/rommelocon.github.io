@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Commands · Considered</title>
-<meta name="description" content="The 7 Considered commands: /restyle, /ux-audit, /ux-fix, /ux-design, /ux-review, /ux-flow and /design-md, with sample output and the severity scale they share.">
+<meta name="description" content="The 7 Considered commands (/ux-audit free, the rest in Considered Pro): /restyle, /ux-audit, /ux-fix, /ux-design, /ux-review, /ux-flow and /design-md, with sample output and the severity scale they share.">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,6 +22,7 @@
 .cmd-name a{text-decoration:none}
 .cmd-name a:hover{text-decoration:underline;text-decoration-color:var(--signal);text-underline-offset:5px}
 .cmd-name span{color:var(--muted);font-weight:400;font-size:14px;display:block;margin-top:4px}
+.cmd-name .pro{display:inline-block;margin:0 0 0 10px;color:var(--ink);font-size:11px;font-weight:500;vertical-align:4px}
 .cmd-name .stage{margin-top:14px;font-size:12px;color:var(--signal);text-transform:uppercase;letter-spacing:.04em}
 .cmd .what{max-width:34em}
 .cmd .when{margin-top:14px;font-size:15px;color:var(--muted)}
@@ -60,7 +61,7 @@
         <li><a href="commands.html" aria-current="page">Commands</a></li>
         <li><a href="skills.html">Skills</a></li>
         <li><a href="patterns.html">Patterns</a></li>
-        <li><a href="support.html">Support</a></li>
+        <li><a href="support.html">Pricing</a></li>
         <li><a href="https://github.com/rommelocon/considered">GitHub<span class="ext" aria-hidden="true">↗</span></a></li>
       </ul>
     </nav>
@@ -74,16 +75,16 @@
         <h1>Seven commands, <em>one report shape.</em></h1>
       </div>
       <div>
-        <p class="lede">Each command runs the skills it needs and hands back a report in the same shape every time: <strong>what's wrong, where, and what to do</strong>, ranked so the top of the list is what matters.</p>
+        <p class="lede">Each command runs the skills it needs and hands back a report in the same shape every time: <strong>what's wrong, where, and what to do</strong>, ranked so the top of the list is what matters. <code>/ux-audit</code> is free; the six marked Pro come with <a class="textlink" href="support.html">Considered Pro</a>.</p>
         <nav class="jump" aria-label="Commands on this page">
-          <a href="#restyle">/restyle</a><a href="#ux-audit">/ux-audit</a><a href="#ux-fix">/ux-fix</a><a href="#ux-design">/ux-design</a><a href="#ux-review">/ux-review</a><a href="#ux-flow">/ux-flow</a><a href="#design-md">/design-md</a>
+          <a href="#ux-audit">/ux-audit · free</a><a href="#restyle">/restyle</a><a href="#ux-fix">/ux-fix</a><a href="#ux-design">/ux-design</a><a href="#ux-review">/ux-review</a><a href="#ux-flow">/ux-flow</a><a href="#design-md">/design-md</a>
         </nav>
       </div>
     </div>
 
     <div class="cmds">
       <article class="cmd" id="restyle" aria-labelledby="c-restyle">
-        <h2 class="cmd-name" id="c-restyle"><a href="#restyle">/restyle</a><span>[file · folder · route]</span><span class="stage">Any time</span></h2>
+        <h2 class="cmd-name" id="c-restyle"><a href="#restyle">/restyle</a><span class="pro">Pro</span><span>[file · folder · route]</span><span class="stage">Any time</span></h2>
         <div>
           <p class="what">Reads the screen axis by axis (type, colour, space, finish) and says what is a decision and what is a default. Then applies your DESIGN.md, writing one first if you have none, and hands back the before and after, with paired screenshots in light and dark. Logic and structure stay untouched.</p>
           <p class="when"><b>When</b>The UI works but looks like every other AI-built app.</p>
@@ -98,11 +99,11 @@
       </article>
 
       <article class="cmd" id="ux-audit" aria-labelledby="c-ux-audit">
-        <h2 class="cmd-name" id="c-ux-audit"><a href="#ux-audit">/ux-audit</a><span>&lt;file · URL · screenshot&gt;</span><span class="stage">After it ships</span></h2>
+        <h2 class="cmd-name" id="c-ux-audit"><a href="#ux-audit">/ux-audit</a><span class="pro">Free</span><span>&lt;file · URL · screenshot&gt;</span><span class="stage">After it ships</span></h2>
         <div>
           <p class="what">A prioritized, actionable audit. Issues ranked by severity, each tied to a specific element with a fix you can apply, the top three first, and what already works. URLs are opened and checked at 360, 375 and 1280 px when a browser tool is available.</p>
           <p class="when"><b>When</b>On a screen already shipped, yours or anyone's.</p>
-          <p class="uses">Uses <a href="skills.html#ux-auditor">ux-auditor</a> and every skill as a lens · <code>--format json</code></p>
+          <p class="uses">Uses <a href="skills.html#ux-auditor">ux-auditor</a> and every installed skill as a lens. With Pro, it also computes contrast and renders at three widths · <code>--format json</code></p>
         </div>
 <pre class="out"><span class="h">## Top 3</span>
 1 <span class="s">Blocker</span> "Pay now" fires twice
@@ -114,7 +115,7 @@
       </article>
 
       <article class="cmd" id="ux-fix" aria-labelledby="c-ux-fix">
-        <h2 class="cmd-name" id="c-ux-fix"><a href="#ux-fix">/ux-fix</a><span>&lt;file · folder · route · URL&gt;</span><span class="stage">After it ships</span></h2>
+        <h2 class="cmd-name" id="c-ux-fix"><a href="#ux-fix">/ux-fix</a><span class="pro">Pro</span><span>&lt;file · folder · route · URL&gt;</span><span class="stage">After it ships</span></h2>
         <div>
           <p class="what">The audit, then the fixes. Blockers and Majors always, Minors and Polish when the change is local and safe. Every change is mapped to its finding and re-checked (contrast, rendered widths, tests), and anything that needs a product decision or a backend change is listed as open, with why.</p>
           <p class="when"><b>When</b>You've seen the audit and want it fixed, not listed.</p>
@@ -129,9 +130,9 @@
       </article>
 
       <article class="cmd" id="ux-design" aria-labelledby="c-ux-design">
-        <h2 class="cmd-name" id="c-ux-design"><a href="#ux-design">/ux-design</a><span>&lt;feature&gt;</span><span class="stage">Before you build</span></h2>
+        <h2 class="cmd-name" id="c-ux-design"><a href="#ux-design">/ux-design</a><span class="pro">Pro</span><span>&lt;feature&gt;</span><span class="stage">Before you build</span></h2>
         <div>
-          <p class="what">Wireframe and spec before you implement, via the ux-designer sub-agent. It asks who the screen is for and what can go wrong, only when your project doesn't already say. You get a wireframe, the component spec, every state and the accessibility callouts. No code until you say go.</p>
+          <p class="what">Wireframe and spec before you implement, from the ux-designer brief. It asks who the screen is for and what can go wrong, only when your project doesn't already say. You get a wireframe, the component spec, every state and the accessibility callouts. No code until you say go.</p>
           <p class="when"><b>When</b>Before you build a new screen or feature.</p>
           <p class="uses">Uses <a href="skills.html#intent-discovery">intent-discovery</a> · <a href="skills.html#state-completeness">state-completeness</a> · <a href="skills.html#information-hierarchy">information-hierarchy</a></p>
         </div>
@@ -146,7 +147,7 @@
       </article>
 
       <article class="cmd" id="ux-review" aria-labelledby="c-ux-review">
-        <h2 class="cmd-name" id="c-ux-review"><a href="#ux-review">/ux-review</a><span>[base ref]</span><span class="stage">Before merge</span></h2>
+        <h2 class="cmd-name" id="c-ux-review"><a href="#ux-review">/ux-review</a><span class="pro">Pro</span><span>[base ref]</span><span class="stage">Before merge</span></h2>
         <div>
           <p class="what">A UX pass on your current diff before merge. It reads the UI files in the diff and checks states, hierarchy, feedback, forms, copy and accessibility. Findings come as must fix, should fix and nice to fix, each with its file and line.</p>
           <p class="when"><b>When</b>On your diff, before you merge it.</p>
@@ -161,7 +162,7 @@
       </article>
 
       <article class="cmd" id="ux-flow" aria-labelledby="c-ux-flow">
-        <h2 class="cmd-name" id="c-ux-flow"><a href="#ux-flow">/ux-flow</a><span>&lt;flow&gt;</span><span class="stage">Across screens</span></h2>
+        <h2 class="cmd-name" id="c-ux-flow"><a href="#ux-flow">/ux-flow</a><span class="pro">Pro</span><span>&lt;flow&gt;</span><span class="stage">Across screens</span></h2>
         <div>
           <p class="what">Maps a multi-screen flow from your routes, links, redirects and guards, then checks what breaks between screens: entry points, return paths, Back and refresh, escape, progress, recovery from every error, dead ends.</p>
           <p class="when"><b>When</b>A task spans more than one screen, like sign-up, checkout or onboarding.</p>
@@ -174,7 +175,7 @@
       </article>
 
       <article class="cmd" id="design-md" aria-labelledby="c-design-md">
-        <h2 class="cmd-name" id="c-design-md"><a href="#design-md">/design-md</a><span>[--check]</span><span class="stage">At the start</span></h2>
+        <h2 class="cmd-name" id="c-design-md"><a href="#design-md">/design-md</a><span class="pro">Pro</span><span>[--check]</span><span class="stage">At the start</span></h2>
         <div>
           <p class="what">Writes DESIGN.md from the tokens already in your code plus a direction for the product, without touching a component. With <code>--check</code>, it reports drift instead: tokens in code but not in the doc, doc tokens never used, hard-coded colours that bypass both, and contrast claims that are out of date.</p>
           <p class="when"><b>When</b>At the start of a project, or when the doc and the code have drifted apart.</p>
@@ -209,8 +210,8 @@
 
     <section aria-labelledby="h-ci">
       <div class="sec-head">
-        <div><p class="margin">In CI</p><h2 id="h-ci">The same findings, as data.</h2></div>
-        <p><code>/ux-review</code> and <code>/ux-audit</code> take <code>--format json</code>. <code>scripts/findings.mjs</code> turns that into annotations, a pull request review, or a failing check.</p>
+        <div><p class="margin">In CI · Pro</p><h2 id="h-ci">The same findings, as data.</h2></div>
+        <p><code>/ux-review</code> and <code>/ux-audit</code> take <code>--format json</code>. In Considered Pro, <code>scripts/findings.mjs</code> turns that into annotations, a pull request review, or a failing check.</p>
       </div>
       <div class="ci">
         <ul>
@@ -239,10 +240,10 @@
         <li><a href="commands.html">Commands</a></li>
         <li><a href="skills.html">Skills</a></li>
         <li><a href="patterns.html">Patterns</a></li>
-        <li><a href="support.html">Support</a></li>
+        <li><a href="support.html">Pricing</a></li>
         <li><a href="install.html">Install</a></li>
         <li><a href="https://github.com/rommelocon/considered/blob/main/CHANGELOG.md">Changelog</a></li>
-        <li><a href="https://github.com/rommelocon/considered/blob/main/LICENSE">MIT license</a></li>
+        <li><a href="https://github.com/rommelocon/considered/blob/main/LICENSE">License</a></li>
       </ul>
     </nav>
   </footer>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Install · Considered</title>
-<meta name="description" content="Install the Considered plugin for Claude Code, configure it with .claude/considered.json, and run /ux-review in CI.">
+<meta name="description" content="Install the free Considered plugin for Claude Code, or get Considered Pro on Agensi for every command, the configuration and /ux-review in CI.">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,7 +51,7 @@
         <li><a href="commands.html">Commands</a></li>
         <li><a href="skills.html">Skills</a></li>
         <li><a href="patterns.html">Patterns</a></li>
-        <li><a href="support.html">Support</a></li>
+        <li><a href="support.html">Pricing</a></li>
         <li><a href="https://github.com/rommelocon/considered">GitHub<span class="ext" aria-hidden="true">↗</span></a></li>
       </ul>
     </nav>
@@ -64,12 +64,12 @@
         <p class="kicker">Install · <b>two lines</b></p>
         <h1>Install Considered.</h1>
       </div>
-      <p class="lede">Runs inside <strong>Claude Code</strong>, in any project. Commands work as <code>/restyle</code>, or <code>/considered:restyle</code> if another plugin uses the same name.</p>
+      <p class="lede">Runs inside <strong>Claude Code</strong>, in any project. The free edition installs from GitHub; <strong>Considered Pro</strong> comes from Agensi. Commands work as <code>/ux-audit</code>, or <code>/considered:ux-audit</code> if another plugin uses the same name.</p>
     </div>
 
     <div class="ways">
       <div class="way">
-        <div><h3>From GitHub</h3><span class="rec">Recommended</span><p>Adds the marketplace, then installs the plugin. Updates come through <code>/plugin</code>.</p></div>
+        <div><h3>Free edition, from GitHub</h3><span class="rec">Recommended</span><p><code>/ux-audit</code> and 6 skills. Adds the marketplace, then installs the plugin. Updates come through <code>/plugin</code>.</p></div>
         <div class="term">
           <div class="term-h"><span>Inside Claude Code</span><button class="copy" type="button" data-copy="/plugin marketplace add rommelocon/considered&#10;/plugin install considered@considered">Copy</button></div>
           <pre><span class="p">› </span>/plugin marketplace add rommelocon/considered
@@ -83,6 +83,10 @@
           <pre><span class="p">› </span>/plugin marketplace add ./considered
 <span class="p">› </span>/plugin install considered@considered</pre>
         </div>
+      </div>
+      <div class="way">
+        <div><h3>Considered Pro, from Agensi<span class="pro">Pro</span></h3><p>All 7 commands, 13 skills, the scripts and the guardrails, as one $29 bundle. Buy it on Agensi, then follow Agensi's install steps for Claude Code.</p></div>
+        <div class="cta" style="margin-top:0"><a class="btn primary" href="https://www.agensi.io">Get Considered Pro<span class="ext" aria-hidden="true">↗</span></a><a class="btn" href="support.html">Free vs Pro</a></div>
       </div>
       <div class="way">
         <div><h3>One session, no install</h3><p>Try it on one project without changing anything.</p></div>
@@ -99,17 +103,17 @@
         <p>Pick the one that matches where your project is.</p>
       </div>
       <ol class="first">
-        <li><code class="c">/design-md</code><p>New project, or no DESIGN.md yet. Writes it from your tokens without touching a component.</p></li>
+        <li><code class="c">/design-md</code><p><span class="pro">Pro</span> New project, or no DESIGN.md yet. Writes it from your tokens without touching a component.</p></li>
         <li><code class="c">/ux-audit src/app</code><p>A screen already exists. Get the top three problems, ranked, with the element and the fix.</p></li>
-        <li><code class="c">/ux-review</code><p>You have a branch open. Check the diff for missing states, hierarchy, copy and accessibility before merge.</p></li>
-        <li><code class="c">/ux-design invoices</code><p>About to build something new. Get the wireframe, spec and every state first.</p></li>
+        <li><code class="c">/ux-review</code><p><span class="pro">Pro</span> You have a branch open. Check the diff for missing states, hierarchy, copy and accessibility before merge.</p></li>
+        <li><code class="c">/ux-design invoices</code><p><span class="pro">Pro</span> About to build something new. Get the wireframe, spec and every state first.</p></li>
       </ol>
       <p style="margin-top:24px"><a class="textlink" href="commands.html">What every command does</a></p>
     </section>
 
     <section id="config" aria-labelledby="h-config">
       <div class="sec-head">
-        <div><p class="margin">Optional</p><h2 id="h-config">Configuration.</h2></div>
+        <div><p class="margin">Optional · Pro</p><h2 id="h-config">Configuration.</h2></div>
         <p>Everything works without it. Put <code>.claude/considered.json</code> in your project when you want to change the defaults. <code>node scripts/config.mjs</code> prints the effective settings and flags invalid values.</p>
       </div>
       <div class="cfg">
@@ -137,8 +141,8 @@
 
     <section id="ci" aria-labelledby="h-ci">
       <div class="sec-head">
-        <div><p class="margin">CI</p><h2 id="h-ci">Review every pull request.</h2></div>
-        <p>A ready workflow ships in the repo: <code>docs/examples/ux-review.yml</code>. Copy it to <code>.github/workflows/</code> and add an <code>ANTHROPIC_API_KEY</code> secret.</p>
+        <div><p class="margin">CI · Pro</p><h2 id="h-ci">Review every pull request.</h2></div>
+        <p>A ready workflow ships with Considered Pro: <code>docs/examples/ux-review.yml</code>. Copy it to <code>.github/workflows/</code> and add an <code>ANTHROPIC_API_KEY</code> secret.</p>
       </div>
       <ol class="steps">
         <li>Runs <code>/considered:ux-review origin/&lt;base&gt; --format json</code> on pull requests that touch UI files.</li>
@@ -147,7 +151,7 @@
         <li>Fails the check when anything is must fix, using <code>review.block</code> from your config.</li>
       </ol>
       <div class="cta">
-        <a class="btn" href="https://github.com/rommelocon/considered/blob/main/docs/examples/ux-review.yml">View the workflow on GitHub</a>
+        <a class="btn" href="https://www.agensi.io">Get Considered Pro<span class="ext" aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
@@ -162,10 +166,10 @@
         <li><a href="commands.html">Commands</a></li>
         <li><a href="skills.html">Skills</a></li>
         <li><a href="patterns.html">Patterns</a></li>
-        <li><a href="support.html">Support</a></li>
+        <li><a href="support.html">Pricing</a></li>
         <li><a href="install.html">Install</a></li>
         <li><a href="https://github.com/rommelocon/considered/blob/main/CHANGELOG.md">Changelog</a></li>
-        <li><a href="https://github.com/rommelocon/considered/blob/main/LICENSE">MIT license</a></li>
+        <li><a href="https://github.com/rommelocon/considered/blob/main/LICENSE">License</a></li>
       </ul>
     </nav>
   </footer>

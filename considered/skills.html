@@ -54,7 +54,7 @@
         <li><a href="commands.html">Commands</a></li>
         <li><a href="skills.html" aria-current="page">Skills</a></li>
         <li><a href="patterns.html">Patterns</a></li>
-        <li><a href="support.html">Support</a></li>
+        <li><a href="support.html">Pricing</a></li>
         <li><a href="https://github.com/rommelocon/considered">GitHub<span class="ext" aria-hidden="true">↗</span></a></li>
       </ul>
     </nav>
@@ -67,7 +67,7 @@
         <p class="kicker">Skills · <b>these decide</b></p>
         <h1>Thirteen skills, <em>loaded without asking.</em></h1>
       </div>
-      <p class="lede">The commands run them on demand. Claude also loads them by itself whenever it touches UI, so <strong>the rules apply even when you don't type a command</strong>. Each one ends in a checklist; a few lines from each are below.</p>
+      <p class="lede">The commands run them on demand. Claude also loads them by itself whenever it touches UI, so <strong>the rules apply even when you don't type a command</strong>. Each one ends in a checklist; a few lines from each are below. Six are free; the seven marked Pro come with <a class="textlink" href="support.html">Considered Pro</a>.</p>
     </div>
 
     <div class="group" aria-labelledby="g-before">
@@ -78,11 +78,11 @@
           <ul class="checks"><li>Who is on this screen: role, device, how often</li><li>The one job, as a verb phrase the user would say</li><li>The most expensive thing that can go wrong</li></ul>
         </article>
         <article class="skill" id="visual-character">
-          <div><h3>Visual Character</h3><code class="id">visual-character</code><p>A look taken from what your product is about, with a font that actually loads. Every axis decided as tokens before the markup, never the framework palette.</p></div>
+          <div><h3>Visual Character<span class="pro">Pro</span></h3><code class="id">visual-character</code><p>A look taken from what your product is about, with a font that actually loads. Every axis decided as tokens before the markup, never the framework palette.</p></div>
           <ul class="checks"><li>Gradient text, indigo accent and <code>rounded-2xl</code> everywhere are Polish findings</li><li>Fonts load via a real <code>&lt;link&gt;</code>, with fallbacks</li><li>Dark theme derived, not inverted</li></ul>
         </article>
         <article class="skill" id="design-system">
-          <div><h3>Design System</h3><code class="id">design-system</code><p>Makes sure DESIGN.md exists and is complete before the first screen, written from the tokens already in the code. Then every screen and session follows it.</p></div>
+          <div><h3>Design System<span class="pro">Pro</span></h3><code class="id">design-system</code><p>Makes sure DESIGN.md exists and is complete before the first screen, written from the tokens already in the code. Then every screen and session follows it.</p></div>
           <ul class="checks"><li>Character, type, colour, space, finish, components, voice, don'ts</li><li>Missing sections completed, not skipped</li><li>Kept true as the code changes</li></ul>
         </article>
       </div>
@@ -96,15 +96,15 @@
           <ul class="checks"><li>One primary action per view</li><li>Squint test: blurred, the first thing you see is the job</li><li>Headings form a real outline, none skipped</li></ul>
         </article>
         <article class="skill" id="navigation">
-          <div><h3>Navigation</h3><code class="id">navigation</code><p>What goes in the nav, how deep it goes, how you know where you are. Filters, tabs and records live in the URL.</p></div>
+          <div><h3>Navigation<span class="pro">Pro</span></h3><code class="id">navigation</code><p>What goes in the nav, how deep it goes, how you know where you are. Filters, tabs and records live in the URL.</p></div>
           <ul class="checks"><li>Top level of 7 items or fewer, ordered by use</li><li>Current location marked with <code>aria-current</code> and a non-colour cue</li><li>Back from a detail page returns to the list as it was</li></ul>
         </article>
         <article class="skill" id="responsive">
-          <div><h3>Responsive</h3><code class="id">responsive</code><p>What tables, amounts, inputs, touch targets and bottom bars become under 640 px, rendered and checked rather than guessed.</p></div>
+          <div><h3>Responsive<span class="pro">Pro</span></h3><code class="id">responsive</code><p>What tables, amounts, inputs, touch targets and bottom bars become under 640 px, rendered and checked rather than guessed.</p></div>
           <ul class="checks"><li>360 px: no horizontal page scroll, no clipped numbers</li><li>Every tap target 44 px or larger</li><li>Primary action reachable with the keyboard open</li></ul>
         </article>
         <article class="skill" id="data-display">
-          <div><h3>Data Display</h3><code class="id">data-display</code><p>Tables ordered by rank, numbers that line up, visible filters, bulk actions with a count, KPIs compared to something.</p></div>
+          <div><h3>Data Display<span class="pro">Pro</span></h3><code class="id">data-display</code><p>Tables ordered by rank, numbers that line up, visible filters, bulk actions with a count, KPIs compared to something.</p></div>
           <ul class="checks"><li>Numbers right-aligned with tabular figures</li><li>Applied filters shown as "x of y", with Clear all</li><li>No truncated numbers; empty values mean something</li></ul>
         </article>
       </div>
@@ -118,7 +118,7 @@
           <ul class="checks"><li>Skeleton that matches the final layout for waits over 300 ms</li><li>Recoverable errors keep the user's input</li><li>First-use empty states give the one action that fills them</li></ul>
         </article>
         <article class="skill" id="form-ux">
-          <div><h3>Form UX</h3><code class="id">form-ux</code><p>Field grouping, label placement, validation strategy, smart defaults, progressive disclosure.</p></div>
+          <div><h3>Form UX<span class="pro">Pro</span></h3><code class="id">form-ux</code><p>Field grouping, label placement, validation strategy, smart defaults, progressive disclosure.</p></div>
           <ul class="checks"><li>Validate on blur for format, on submit for everything</li><li>Never disable submit to signal errors</li><li>Never clear the user's input on error</li></ul>
         </article>
         <article class="skill" id="feedback-affordance">
@@ -132,7 +132,7 @@
       <div class="group-h"><p class="margin">Words and access</p><h2 id="g-words">Who can read it, and what it says</h2><p>The two Blocker categories most often missed.</p></div>
       <div class="skills">
         <article class="skill" id="accessibility">
-          <div><h3>Accessibility</h3><code class="id">accessibility</code><p>WCAG 2.2 AA. Landmarks, accessible names, native HTML before ARIA, focus that returns after dialogs, live regions, reduced motion, computed contrast, 24 px targets.</p></div>
+          <div><h3>Accessibility<span class="pro">Pro</span></h3><code class="id">accessibility</code><p>WCAG 2.2 AA. Landmarks, accessible names, native HTML before ARIA, focus that returns after dialogs, live regions, reduced motion, computed contrast, 24 px targets.</p></div>
           <ul class="checks"><li>One <code>&lt;main&gt;</code>, labelled navs, one <code>&lt;h1&gt;</code></li><li>Every control native, with a name matching its visible label</li><li>Errors tied to fields with <code>aria-describedby</code></li></ul>
         </article>
         <article class="skill" id="ux-copy">
@@ -146,7 +146,7 @@
       <div class="group-h"><p class="margin">Judgement</p><h2 id="g-judge">Reading what's there</h2><p>Every other skill, used as a lens on an existing screen.</p></div>
       <div class="skills">
         <article class="skill" id="ux-auditor">
-          <div><h3>UX Auditor</h3><code class="id">ux-auditor</code><p>"Audit" returns a severity-ranked fix list. "Fix" returns the fixed code with the findings it addresses. Powers <a href="commands.html#ux-audit">/ux-audit</a>, <a href="commands.html#ux-fix">/ux-fix</a> and <a href="commands.html#ux-review">/ux-review</a>.</p></div>
+          <div><h3>UX Auditor</h3><code class="id">ux-auditor</code><p>"Audit" returns a severity-ranked fix list. "Fix" returns the fixed code with the findings it addresses. Powers <a href="commands.html#ux-audit">/ux-audit</a>, and in Pro <a href="commands.html#ux-fix">/ux-fix</a> and <a href="commands.html#ux-review">/ux-review</a>.</p></div>
           <ul class="checks"><li>Each finding tied to an element, with a fix you can apply</li><li>Ranked Blocker, Major, Minor, Polish; top three first</li><li>Says what already works</li></ul>
         </article>
       </div>
@@ -155,12 +155,12 @@
     <section aria-labelledby="h-how">
       <div class="sec-head">
         <div><p class="margin">How they run</p><h2 id="h-how">Three ways in.</h2></div>
-        <p>No setup beyond installing the plugin. The guardrails are the only part that's off by default.</p>
+        <p>No setup beyond installing. The guardrails (Pro) are the only part that's off by default.</p>
       </div>
       <div class="how">
         <div><h3>By themselves</h3><p>Each skill's description tells Claude when to load it: a settings page pulls in Form UX, a table pulls in Data Display. 28 eval cases check they load when they should and stay out when they shouldn't.</p></div>
         <div><h3>From a command</h3><p>Each command loads the skills it needs. <a class="textlink" href="commands.html">See which command uses which</a>.</p></div>
-        <div><h3>As guardrails</h3><p>Opt in with <code>"guardrails": true</code>: DESIGN.md loads at session start, and every UI edit is checked for raw colours, palette classes and fonts the doc doesn't name. They warn, never block.</p></div>
+        <div><h3>As guardrails<span class="pro">Pro</span></h3><p>Opt in with <code>"guardrails": true</code>: DESIGN.md loads at session start, and every UI edit is checked for raw colours, palette classes and fonts the doc doesn't name. They warn, never block.</p></div>
       </div>
     </section>
   </main>
@@ -175,10 +175,10 @@
         <li><a href="commands.html">Commands</a></li>
         <li><a href="skills.html">Skills</a></li>
         <li><a href="patterns.html">Patterns</a></li>
-        <li><a href="support.html">Support</a></li>
+        <li><a href="support.html">Pricing</a></li>
         <li><a href="install.html">Install</a></li>
         <li><a href="https://github.com/rommelocon/considered/blob/main/CHANGELOG.md">Changelog</a></li>
-        <li><a href="https://github.com/rommelocon/considered/blob/main/LICENSE">MIT license</a></li>
+        <li><a href="https://github.com/rommelocon/considered/blob/main/LICENSE">License</a></li>
       </ul>
     </nav>
   </footer>
