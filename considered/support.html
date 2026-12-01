@@ -7,7 +7,7 @@
   <title>Pricing · Considered</title>
   <meta name="description"
     content="Considered comes free on GitHub (/ux-audit and 6 skills, MIT) or as Considered Pro on Agensi: all 7 commands, 13 skills, scripts and guardrails for $29 once.">
-  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
@@ -168,6 +168,54 @@
       }
     }
 
+
+    /* single packages: two price lists side by side */
+    .singles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+      gap: 32px
+    }
+    .singles table {
+      min-width: 0
+    }
+    .singles .pkg {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      text-decoration: underline;
+      text-decoration-color: var(--rule);
+      text-underline-offset: 4px
+    }
+    .singles .pkg:hover {
+      text-decoration-color: var(--signal)
+    }
+    .singles .pkg code {
+      color: var(--ink)
+    }
+    .singles .need {
+      display: block;
+      margin-top: 2px;
+      font-size: 13px;
+      color: var(--muted)
+    }
+    .singles .amt {
+      text-align: right;
+      padding-right: 0;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap
+    }
+    .singles .total td {
+      border-bottom-color: var(--ink);
+      font-weight: 600
+    }
+    .vs {
+      margin-top: 24px;
+      color: var(--muted)
+    }
+    .vs strong {
+      color: var(--ink)
+    }
+
     @media (max-width:600px) {
       .plan {
         padding: 24px 16px
@@ -230,7 +278,6 @@
           <a class="btn" href="install.html">Install the free edition</a>
         </article>
 
-        <!-- Replace https://www.agensi.io with the Considered Pro listing URL once it's live (also in index, install). -->
         <article class="plan current" aria-labelledby="p-pro">
           <div class="plan-h">
             <h2 id="p-pro">Pro</h2><span class="badge">On Agensi</span>
@@ -244,9 +291,9 @@
               System</li>
             <li>Computed contrast, layouts rendered at 360/375/1280&nbsp;px, token drift</li>
             <li>Guardrail hooks and <code>/ux-review</code> in CI</li>
-            <li>Paid skills also sold one by one, $5–9 each</li>
+            <li>Or buy commands and skills <a class="textlink" href="#h-singles">one by one</a>, $5–9 each</li>
           </ul>
-          <a class="btn primary" href="https://www.agensi.io">Get Considered Pro<span class="ext"
+          <a class="btn primary" href="https://www.agensi.io/bundles/considered-pro-ux-toolkit">Get Considered Pro<span class="ext"
               aria-hidden="true">↗</span></a>
         </article>
 
@@ -278,6 +325,52 @@
         </article>
       </div>
 
+      <section aria-labelledby="h-singles">
+        <div class="sec-head">
+          <div>
+            <p class="margin">On Agensi · one by one</p>
+            <h2 id="h-singles">Or buy only what you need.</h2>
+          </div>
+          <p>Every paid command and skill is also its own listing, one payment each. The commands rely on the skills
+            listed under them, so the bundle is the better deal once you want more than two or three.</p>
+        </div>
+        <div class="singles">
+          <div class="tbl" data-scroll-label="Commands (8)">
+            <table>
+              <caption class="sr">Considered Pro commands sold singly, with price</caption>
+              <thead><tr><th scope="col">Commands (8)</th><th scope="col" class="amt">Price</th></tr></thead>
+              <tbody>
+                <tr><td><a class="pkg" href="https://www.agensi.io/skills/restyle"><code>restyle</code><span class="ext" aria-hidden="true">↗</span></a><span class="need">Needs design-system and visual-character</span></td><td class="amt">$9</td></tr>
+                <tr><td><a class="pkg" href="https://www.agensi.io/skills/ux-fix"><code>ux-fix</code><span class="ext" aria-hidden="true">↗</span></a><span class="need">Needs ux-auditor and the lens skills</span></td><td class="amt">$9</td></tr>
+                <tr><td><a class="pkg" href="https://www.agensi.io/skills/ux-review"><code>ux-review</code><span class="ext" aria-hidden="true">↗</span></a><span class="need">Needs ux-auditor and the lens skills</span></td><td class="amt">$9</td></tr>
+                <tr><td><a class="pkg" href="https://www.agensi.io/skills/ux-flow"><code>ux-flow</code><span class="ext" aria-hidden="true">↗</span></a><span class="need">Needs navigation and state-completeness</span></td><td class="amt">$7</td></tr>
+                <tr><td><a class="pkg" href="https://www.agensi.io/skills/ux-design"><code>ux-design</code><span class="ext" aria-hidden="true">↗</span></a><span class="need">Needs intent-discovery and the lens skills</span></td><td class="amt">$7</td></tr>
+                <tr><td><a class="pkg" href="https://www.agensi.io/skills/design-md-pro-2"><code>design-md</code><span class="ext" aria-hidden="true">↗</span></a><span class="need">Needs design-system</span></td><td class="amt">$7</td></tr>
+                <tr><td><a class="pkg" href="https://www.agensi.io/skills/ux-audit-pro-2"><code>ux-audit (Pro)</code><span class="ext" aria-hidden="true">↗</span></a><span class="need">Needs ux-auditor; adds the measuring scripts</span></td><td class="amt">$5</td></tr>
+                <tr><td><a class="pkg" href="https://www.agensi.io/skills/design-guardrails"><code>design-guardrails</code><span class="ext" aria-hidden="true">↗</span></a><span class="need">The opt-in hooks. Claude Code only</span></td><td class="amt">$5</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tbl" data-scroll-label="Skills (7)">
+            <table>
+              <caption class="sr">Considered Pro skills sold singly, with price</caption>
+              <thead><tr><th scope="col">Skills (7)</th><th scope="col" class="amt">Price</th></tr></thead>
+              <tbody>
+                <tr><td><a class="pkg" href="https://www.agensi.io/skills/accessibility"><code>accessibility</code><span class="ext" aria-hidden="true">↗</span></a><span class="need">WCAG 2.2, computed contrast</span></td><td class="amt">$7</td></tr>
+                <tr><td><a class="pkg" href="https://www.agensi.io/skills/responsive"><code>responsive</code><span class="ext" aria-hidden="true">↗</span></a><span class="need">Rendered at 360/375/1280 px</span></td><td class="amt">$7</td></tr>
+                <tr><td><a class="pkg" href="https://www.agensi.io/skills/design-system-pro"><code>design-system</code><span class="ext" aria-hidden="true">↗</span></a><span class="need">DESIGN.md and token drift</span></td><td class="amt">$7</td></tr>
+                <tr><td><a class="pkg" href="https://www.agensi.io/skills/visual-character"><code>visual-character</code><span class="ext" aria-hidden="true">↗</span></a></td><td class="amt">$6</td></tr>
+                <tr><td><a class="pkg" href="https://www.agensi.io/skills/form-ux"><code>form-ux</code><span class="ext" aria-hidden="true">↗</span></a></td><td class="amt">$5</td></tr>
+                <tr><td><a class="pkg" href="https://www.agensi.io/skills/navigation"><code>navigation</code><span class="ext" aria-hidden="true">↗</span></a></td><td class="amt">$5</td></tr>
+                <tr><td><a class="pkg" href="https://www.agensi.io/skills/data-display"><code>data-display</code><span class="ext" aria-hidden="true">↗</span></a></td><td class="amt">$5</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="vs">All 15 bought one by one: $100. <strong>The Considered Pro bundle, all 21 packages: $29.</strong> The 6
+          free skills are listed on Agensi too, free, the same as on GitHub.</p>
+      </section>
+
       <section aria-labelledby="h-faq">
         <div class="sec-head">
           <div>
@@ -300,6 +393,27 @@
             <dt>Do free and Pro work together?</dt>
             <dd>Yes. Pro adds to the free skills. With Pro installed, <code>/ux-audit</code> uses the extra lenses
               automatically.</dd>
+          </div>
+          <div>
+            <dt>Which agents does it work with?</dt>
+            <dd>Claude Code gets everything: slash commands, skills, scripts and hooks. Cursor, Codex and other agents
+              that read SKILL.md can use the skills and scripts, but get no slash commands and no hooks.</dd>
+          </div>
+          <div>
+            <dt>Does it change my code without asking?</dt>
+            <dd>No. <code>/ux-audit</code>, <code>/ux-review</code>, <code>/ux-flow</code> and <code>/ux-design</code>
+              only report. <code>/ux-fix</code>, <code>/restyle</code> and <code>/design-md</code> edit only when you
+              type them, and every change is mapped to the finding it fixes.</dd>
+          </div>
+          <div>
+            <dt>Do the scripts send data anywhere?</dt>
+            <dd>No. They run locally on Node 18+ and make no network calls. <code>render-check</code> opens a URL you
+              give it in Playwright, only if Playwright is already in your project. It never installs anything.</dd>
+          </div>
+          <div>
+            <dt>Do I need a DESIGN.md first?</dt>
+            <dd>No. <code>/design-md</code> writes one from the tokens already in your code, and <code>/restyle</code>
+              writes one if it's missing. It's what keeps decisions the same from one session to the next.</dd>
           </div>
           <div>
             <dt>What does it cost to run?</dt>

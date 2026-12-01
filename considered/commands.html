@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Commands · Considered</title>
 <meta name="description" content="The 7 Considered commands (/ux-audit free, the rest in Considered Pro): /restyle, /ux-audit, /ux-fix, /ux-design, /ux-review, /ux-flow and /design-md, with sample output and the severity scale they share.">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -40,6 +40,10 @@
 .ci{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
 .ci ul{margin:0;padding-left:18px;color:var(--muted);display:grid;gap:8px}
 .ci ul code{color:var(--ink)}
+
+/* before / after gallery image, full row under each command */
+.cmd .ba{grid-column:1/-1;margin:8px 0 0}
+.cmd .ba img{display:block;width:100%;height:auto;max-width:1040px;border:1px solid var(--rule);border-radius:2px;background:#f2ede3}
 
 @media (max-width:900px){
   .cmd{grid-template-columns:minmax(0,1fr);gap:16px}
@@ -89,6 +93,7 @@
           <p class="what">Reads the screen axis by axis (type, colour, space, finish) and says what is a decision and what is a default. Then applies your DESIGN.md, writing one first if you have none, and hands back the before and after, with paired screenshots in light and dark. Logic and structure stay untouched.</p>
           <p class="when"><b>When</b>The UI works but looks like every other AI-built app.</p>
           <p class="uses">Uses <a href="skills.html#visual-character">visual-character</a> · <a href="skills.html#design-system">design-system</a> · <a href="skills.html#accessibility">accessibility</a></p>
+          <a class="buy" href="https://www.agensi.io/skills/restyle">$9 on Agensi<span class="ext" aria-hidden="true">↗</span></a>
         </div>
 <pre class="out"><span class="h">| Axis   | Before          | After        |</span>
 | Type   | <span class="s">system-ui</span>       | Fraunces/IS  |
@@ -96,14 +101,16 @@
 | Space  | <span class="s">p-4 everywhere</span>  | 4/8/16/32    |
 | Finish | <span class="s">rounded-2xl</span>     | 2px, rules   |
 <span class="h">Out of scope: none</span></pre>
+        <figure class="ba"><img src="img/before-after/restyle.png" width="1280" height="800" loading="lazy" decoding="async" alt="Before and after /restyle on an invoices screen: an indigo-to-pink gradient, Inter and heavy shadows become a serif, ink with one accent and hairline rules. Same logic and markup."></figure>
       </article>
 
       <article class="cmd" id="ux-audit" aria-labelledby="c-ux-audit">
         <h2 class="cmd-name" id="c-ux-audit"><a href="#ux-audit">/ux-audit</a><span class="pro">Free</span><span>&lt;file · URL · screenshot&gt;</span><span class="stage">After it ships</span></h2>
         <div>
-          <p class="what">A prioritized, actionable audit. Issues ranked by severity, each tied to a specific element with a fix you can apply, the top three first, and what already works. URLs are opened and checked at 360, 375 and 1280 px when a browser tool is available.</p>
+          <p class="what">A prioritized, actionable audit. Issues ranked by severity, each tied to a specific element with a fix you can apply, the top three first, and what already works. It ends by offering to fix the top three itself. URLs are opened and checked at 360, 375 and 1280 px when a browser tool is available.</p>
           <p class="when"><b>When</b>On a screen already shipped, yours or anyone's.</p>
-          <p class="uses">Uses <a href="skills.html#ux-auditor">ux-auditor</a> and every installed skill as a lens. With Pro, it also computes contrast and renders at three widths · <code>--format json</code></p>
+          <p class="uses">Uses <a href="skills.html#ux-auditor">ux-auditor</a> and every installed skill as a lens. With Pro, the extra skills become lenses and contrast is computed by script, not estimated · <code>--format json</code></p>
+          <a class="buy" href="https://www.agensi.io/skills/ux-audit-pro-2">Pro version, $5 on Agensi<span class="ext" aria-hidden="true">↗</span></a>
         </div>
 <pre class="out"><span class="h">## Top 3</span>
 1 <span class="s">Blocker</span> "Pay now" fires twice
@@ -112,6 +119,7 @@
 3 <span class="s">Major</span>   errors clear the card form
 <span class="h">## What already works</span>
 - one primary action per step</pre>
+        <figure class="ba"><img src="img/before-after/ux-audit.png" width="1280" height="800" loading="lazy" decoding="async" alt="Before and after /ux-audit. Before: an invoices page and a vague question, "Can you check the UX of this page?". After: a report with the top three Blockers, each with file, line and fix (delete icon is a div, focus outline removed, delete has no undo), a count of the rest, and what already works."></figure>
       </article>
 
       <article class="cmd" id="ux-fix" aria-labelledby="c-ux-fix">
@@ -120,6 +128,7 @@
           <p class="what">The audit, then the fixes. Blockers and Majors always, Minors and Polish when the change is local and safe. Every change is mapped to its finding and re-checked (contrast, rendered widths, tests), and anything that needs a product decision or a backend change is listed as open, with why.</p>
           <p class="when"><b>When</b>You've seen the audit and want it fixed, not listed.</p>
           <p class="uses">Uses <a href="skills.html#ux-auditor">ux-auditor</a> in fix mode</p>
+          <a class="buy" href="https://www.agensi.io/skills/ux-fix">$9 on Agensi<span class="ext" aria-hidden="true">↗</span></a>
         </div>
 <pre class="out"><span class="h">## Fixed</span>
 <span class="s">Blocker</span> delete icon is a div
@@ -127,6 +136,7 @@
 <span class="s">Major</span>   muted text 2.53:1 → 5.98:1
 <span class="h">## Open</span>
 <span class="s">Blocker</span> no undo — needs an endpoint</pre>
+        <figure class="ba"><img src="img/before-after/ux-fix.png" width="1280" height="800" loading="lazy" decoding="async" alt="Before and after /ux-fix on an invoices page. Before: three filled primary buttons, a clipped amount, no focus ring and muted text at 2.53:1. After: one primary, amounts in full, a focus ring and 4.83:1 contrast, re-verified, with undo left open because it needs a restore endpoint."></figure>
       </article>
 
       <article class="cmd" id="ux-design" aria-labelledby="c-ux-design">
@@ -135,6 +145,7 @@
           <p class="what">Wireframe and spec before you implement, from the ux-designer brief. It asks who the screen is for and what can go wrong, only when your project doesn't already say. You get a wireframe, the component spec, every state and the accessibility callouts. No code until you say go.</p>
           <p class="when"><b>When</b>Before you build a new screen or feature.</p>
           <p class="uses">Uses <a href="skills.html#intent-discovery">intent-discovery</a> · <a href="skills.html#state-completeness">state-completeness</a> · <a href="skills.html#information-hierarchy">information-hierarchy</a></p>
+          <a class="buy" href="https://www.agensi.io/skills/ux-design">$7 on Agensi<span class="ext" aria-hidden="true">↗</span></a>
         </div>
 <pre class="out">┌ Timesheets · week 48 ──────┐
 │ Ana R.   38.5h   [Approve] │
@@ -144,6 +155,7 @@
 └────────────────────────────┘
 <span class="h">States: loading empty error partial</span>
 <span class="h">Say go to implement.</span></pre>
+        <figure class="ba"><img src="img/before-after/ux-design.png" width="1280" height="800" loading="lazy" decoding="async" alt="Before and after /ux-design. Before: a timesheet approval component written code first, happy path only. After: a wireframe with one primary action, Approve all 12, and a state table for loading, empty, error and partial."></figure>
       </article>
 
       <article class="cmd" id="ux-review" aria-labelledby="c-ux-review">
@@ -152,6 +164,7 @@
           <p class="what">A UX pass on your current diff before merge. It reads the UI files in the diff and checks states, hierarchy, feedback, forms, copy and accessibility. Findings come as must fix, should fix and nice to fix, each with its file and line.</p>
           <p class="when"><b>When</b>On your diff, before you merge it.</p>
           <p class="uses">Base branch and blocking severities set in <a href="install.html#config">.claude/considered.json</a> · <code>--format json</code></p>
+          <a class="buy" href="https://www.agensi.io/skills/ux-review">$9 on Agensi<span class="ext" aria-hidden="true">↗</span></a>
         </div>
 <pre class="out"><span class="h">## Must fix</span>
 - <span class="s">InviteForm.tsx:42</span> no error state
@@ -159,6 +172,7 @@
 - Modal.tsx:17 #6366f1 bypasses token
 <span class="h">## Nice to fix</span>
 - "Submit" → "Send invite"</pre>
+        <figure class="ba"><img src="img/before-after/ux-review.png" width="1280" height="800" loading="lazy" decoding="async" alt="Before and after /ux-review. Before: a reminder diff approved with "LGTM". After: the same diff with three must-fix findings inline: a div used as a button, a textarea with no label, and a failed send that closes as if sent."></figure>
       </article>
 
       <article class="cmd" id="ux-flow" aria-labelledby="c-ux-flow">
@@ -167,11 +181,13 @@
           <p class="what">Maps a multi-screen flow from your routes, links, redirects and guards, then checks what breaks between screens: entry points, return paths, Back and refresh, escape, progress, recovery from every error, dead ends.</p>
           <p class="when"><b>When</b>A task spans more than one screen, like sign-up, checkout or onboarding.</p>
           <p class="uses">Uses <a href="skills.html#navigation">navigation</a> · <a href="skills.html#state-completeness">state-completeness</a> · <a href="skills.html#form-ux">form-ux</a></p>
+          <a class="buy" href="https://www.agensi.io/skills/ux-flow">$7 on Agensi<span class="ext" aria-hidden="true">↗</span></a>
         </div>
 <pre class="out">cart ─▶ sign-in ─▶ shipping ─▶ pay
           <span class="s">✗ no returnTo</span>         │ declined
                                 <span class="s">✗ dead end</span>
 <span class="s">Blocker</span> Back from pay clears address</pre>
+        <figure class="ba"><img src="img/before-after/ux-flow.png" width="1280" height="800" loading="lazy" decoding="async" alt="Before and after /ux-flow on a payment flow. Before: a declined card ends on "Something went wrong" with no way back and card details lost. After: the error says what happened, offers Try another card and Back to the invoice, keeps the card details and shows step 3 of 4."></figure>
       </article>
 
       <article class="cmd" id="design-md" aria-labelledby="c-design-md">
@@ -180,6 +196,7 @@
           <p class="what">Writes DESIGN.md from the tokens already in your code plus a direction for the product, without touching a component. With <code>--check</code>, it reports drift instead: tokens in code but not in the doc, doc tokens never used, hard-coded colours that bypass both, and contrast claims that are out of date.</p>
           <p class="when"><b>When</b>At the start of a project, or when the doc and the code have drifted apart.</p>
           <p class="uses">Uses <a href="skills.html#visual-character">visual-character</a> · <a href="skills.html#design-system">design-system</a></p>
+          <a class="buy" href="https://www.agensi.io/skills/design-md-pro-2">$7 on Agensi<span class="ext" aria-hidden="true">↗</span></a>
         </div>
 <pre class="out"><span class="h">## In code, not in DESIGN.md</span>
 - --radius-2   tokens.css:1
@@ -187,6 +204,7 @@
 - <span class="s">--muted</span>      App.tsx:2
 <span class="h">## Hard-coded values</span>
 #e5e7eb ×14 → --rule</pre>
+        <figure class="ba"><img src="img/before-after/design-md.png" width="1280" height="800" loading="lazy" decoding="async" alt="Before and after /design-md. Before: ten scattered colour values in styles.css, no tokens and no DESIGN.md. After: one DESIGN.md harvested from the code, with character, colour tokens and type."></figure>
       </article>
     </div>
 
